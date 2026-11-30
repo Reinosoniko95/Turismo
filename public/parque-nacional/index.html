@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Publicaciones y Novedades · Parque Nacional Aconquija</title>
+  <meta name="description" content="Todas las publicaciones oficiales, estado de caminos, ríos, senderos y avisos de la Intendencia del Parque Nacional Aconquija en Concepción, Tucumán.">
+  <link rel="icon" href="/img/turismo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=24">
+  <style>
+    body { background: #081a10; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+    .pn-page-nav { padding: 18px 28px; background: rgba(8,26,16,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+    .pn-nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; }
+    .pn-nav-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd400; }
+    .pn-nav-brand div strong { display: block; font-family: var(--font); font-size: 1.05rem; }
+    .pn-nav-brand div span { font-size: .8rem; color: #9bc4a3; display: block; }
+    .pn-nav-back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255,212,0,.15); border: 1px solid rgba(255,212,0,.35); color: #ffd400; font-weight: 600; font-size: .88rem; text-decoration: none; transition: .2s; }
+    .pn-nav-back:hover { background: #ffd400; color: #081a10; }
+    .pn-header { padding: 48px 0 24px; text-align: center; }
+    .pn-header-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,212,0,.14); border: 1px solid rgba(255,212,0,.35); color: #ffd400; font-size: .78rem; font-weight: 600; padding: 5px 16px; border-radius: 999px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+    .pn-header h1 { font-family: var(--font); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }
+    .pn-header p { color: #b5d1b7; font-size: 1.05rem; max-width: 680px; margin: 0 auto; line-height: 1.6; }
+    .pn-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 32px 0 24px; flex-wrap: wrap; }
+    .pn-filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pn-filter-btn { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #d0e4d2; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; cursor: pointer; transition: .2s; }
+    .pn-filter-btn:hover, .pn-filter-btn.active { background: #ffd400; color: #081a10; border-color: #ffd400; }
+    .pn-count { font-size: .9rem; color: #9bc4a3; font-weight: 500; }
+    .pn-footer { margin-top: auto; padding: 36px 0; border-top: 1px solid rgba(255,255,255,.08); text-align: center; color: #80a885; font-size: .88rem; }
+    .pn-footer a { color: #ffd400; text-decoration: underline; }
+    .m-box { color: var(--ink); }
+    .m-box .m-txt { padding: 28px 34px 34px; }
+    .m-box .parques-aviso-tag { background: rgba(255,212,0,.25); color: #123b27; border-color: rgba(18,59,39,.2); }
+    .m-box h2 { color: var(--ink); font-family: var(--font); }
+    @media (max-width: 600px) { .m-box .m-txt { padding: 22px 20px 26px; } }
+  </style>
+</head>
+<body>
+  <nav class="pn-page-nav">
+    <a href="/" class="pn-nav-brand">
+      <img src="/img/parque-aconquija-logo.jpg" alt="Logo Parque Nacional Aconquija">
+      <div>
+        <strong>Parque Nacional Aconquija</strong>
+        <span>Intendencia · Concepción, Tucumán</span>
+      </div>
+    </a>
+    <a href="/#parques" class="pn-nav-back">← Volver a Turismo Concepción</a>
+  </nav>
+
+  <main class="wrap" style="flex: 1; width: 100%; padding-bottom: 60px;">
+    <header class="pn-header">
+      <span class="pn-header-badge">📢 Información y Novedades</span>
+      <h1>Todas las publicaciones</h1>
+      <p>Consultá el historial completo de comunicados oficiales, estado de caminos y ríos, habilitación de senderos y avisos emitidos por la Intendencia del Parque Nacional Aconquija.</p>
+    </header>
+
+    <div class="pn-toolbar">
+      <div class="pn-filter-pills" id="filterPills">
+        <button class="pn-filter-btn active" data-filter="all">Todas</button>
+      </div>
+      <div class="pn-count" id="itemCount">Cargando publicaciones…</div>
+    </div>
+
+    <div id="parquesAllGrid" class="parques-avisos-grid"></div>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="m-box"><button class="m-x" aria-label="Cerrar">×</button>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <footer class="pn-footer">
+    <div class="wrap">
+      Parque Nacional Aconquija · Intendencia en Concepción, Tucumán · <a href="/">Turismo Concepción</a>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safe = u => /^(\/uploads\/|https?:\/\/)/.test(u || '') ? u : '';
+    const isVid = u => /\.(mp4|webm|mov)$/i.test(u || '') && !/\.gif$/i.test(u || '');
+    const ytRegex = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))([\w-]{11})/i;
+    const getYouTubeId = u => { const m = String(u || '').trim().match(ytRegex); return m ? m[1] : null; };
+    const fmt = d => { if (!d) return ''; const p = d.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d; };
+    const galleryItems = item => {
+      let g = item?.gallery;
+      if (typeof g === 'string') { try { g = JSON.parse(g); } catch { g = []; } }
+      return Array.isArray(g) ? g.filter(x => x && x.url) : [];
+    };
+
+    let ALL_ITEMS = [];
+    let CURRENT_FILTER = 'all';
+
+    async function loadData() {
+      try {
+        const res = await fetch('/api/content');
+        const data = await res.json();
+        const avisos = data.parquesAvisos || [];
+        const noticias = data.parquesNoticias || [];
+        ALL_ITEMS = [
+          ...avisos.map(x => ({ ...x, _defaultTag: 'Aviso' })),
+          ...noticias.map(x => ({ ...x, _defaultTag: 'Novedad' }))
+        ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        renderFilters();
+        renderGrid();
+      } catch (e) {
+        $('#parquesAllGrid').innerHTML = '<p class="parques-empty">No se pudieron cargar las publicaciones.</p>';
+      }
+    }
+
+    function renderFilters() {
+      const tags = Array.from(new Set(ALL_ITEMS.map(i => (i.tag || i._defaultTag || 'Información').trim()).filter(Boolean)));
+      const pillsContainer = $('#filterPills');
+      pillsContainer.innerHTML = `<button class="pn-filter-btn ${CURRENT_FILTER === 'all' ? 'active' : ''}" data-filter="all">Todas (${ALL_ITEMS.length})</button>` +
+        tags.map(t => {
+          const count = ALL_ITEMS.filter(i => (i.tag || i._defaultTag || 'Información').trim().toLowerCase() === t.toLowerCase()).length;
+          return `<button class="pn-filter-btn ${CURRENT_FILTER.toLowerCase() === t.toLowerCase() ? 'active' : ''}" data-filter="${esc(t)}">${esc(t)} (${count})</button>`;
+        }).join('');
+
+      pillsContainer.querySelectorAll('.pn-filter-btn').forEach(btn => {
+        btn.onclick = () => {
+          pillsContainer.querySelectorAll('.pn-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          CURRENT_FILTER = btn.dataset.filter;
+          renderGrid();
+        };
+      });
+    }
+
+    function renderGrid() {
+      const grid = $('#parquesAllGrid');
+      const filtered = CURRENT_FILTER === 'all'
+        ? ALL_ITEMS
+        : ALL_ITEMS.filter(i => (i.tag || i._defaultTag || 'Información').trim().toLowerCase() === CURRENT_FILTER.toLowerCase());
+
+      $('#itemCount').textContent = `${filtered.length} publicación${filtered.length === 1 ? '' : 'es'}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="parques-empty">No hay publicaciones en esta categoría.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const title = item.title || '';
+        const desc = item.description || '';
+        const tag = item.tag || item._defaultTag || 'Información';
+        const date = item.date ? fmt(item.date) : '';
+        const yId = getYouTubeId(item.youtube || item.video);
+        const v = safe(item.video);
+        const img = safe(item.image);
+        const first = galleryItems(item)[0];
+        const ytThumb = yId ? `https://img.youtube.com/vi/${yId}/hqdefault.jpg` : '';
+        const mediaSrc = v || img || ytThumb || safe(first?.url);
+        const isVideo = v ? true : (img ? false : (first?.type === 'video' || isVid(mediaSrc)));
+        const mediaHtml = mediaSrc
+          ? `<div class="parques-aviso-media">${yId && !v ? `<img src="${esc(mediaSrc)}" alt="${esc(title)}" loading="lazy">` : (isVideo ? `<video src="${esc(mediaSrc)}" muted loop playsinline autoplay></video>` : `<img src="${esc(mediaSrc)}" alt="${esc(title)}" loading="lazy">`)}</div>`
+          : `<div class="parques-aviso-media-ph"><span>⛰️</span></div>`;
+
+        return `
+          <article class="parques-aviso-card rv in" data-id="${esc(item.id)}" tabindex="0" role="button" aria-label="Ver: ${esc(title)}">
+            ${mediaHtml}
+            <div class="parques-aviso-body">
+              <div class="parques-aviso-meta">
+                <span class="parques-aviso-tag">${esc(tag)}</span>
+                ${date ? `<span class="parques-aviso-date">📅 ${esc(date)}</span>` : ''}
+              </div>
+              <h4 class="parques-aviso-title">${esc(title)}</h4>
+              <p class="parques-aviso-desc">${esc(desc)}</p>
+              <span class="parques-aviso-more">Ver detalle <span>→</span></span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.parques-aviso-card').forEach(card => {
+        card.onclick = () => openModal(card.dataset.id);
+        card.onkeydown = e => { if (e.key === 'Enter') openModal(card.dataset.id); };
+      });
+    }
+
+    function openModal(id) {
+      const it = ALL_ITEMS.find(x => x.id === id);
+      if (!it) return;
+      const title = it.title || '';
+      const desc = it.description || '';
+      const tag = it.tag || it._defaultTag || 'Información';
+      const date = it.date ? fmt(it.date) : '';
+      const yId = getYouTubeId(it.youtube || it.video);
+      const v = safe(it.video);
+      const img = safe(it.image);
+      const gallery = galleryItems(it);
+
+      let mediaHtml = '';
+      if (yId) {
+        mediaHtml = `<div class="m-media" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/${yId}?autoplay=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="autoplay"></iframe></div>`;
+      } else if (v) {
+        mediaHtml = `<div class="m-media"><video src="${esc(v)}" controls autoplay playsinline style="max-height:380px;width:100%;object-fit:cover"></video></div>`;
+      } else if (img) {
+        mediaHtml = `<div class="m-media"><img src="${esc(img)}" alt="${esc(title)}" style="max-height:380px;width:100%;object-fit:cover"></div>`;
+      }
+
+      let galHtml = '';
+      if (gallery.length) {
+        galHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:20px;">` +
+          gallery.map(g => `<img src="${esc(g.url)}" alt="" style="height:100px;width:100%;object-fit:cover;border-radius:10px">`).join('') +
+          `</div>`;
+      }
+
+      let linkHtml = '';
+      if (it.link) {
+        linkHtml = `<div style="margin-top:22px"><a href="${esc(it.link)}" target="_blank" rel="noopener" class="btn y" style="display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--ink)">Más información / Enlace externo ↗</a></div>`;
+      }
+
+      $('#mBody').innerHTML = `
+        ${mediaHtml}
+        <div class="m-txt">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+            <span class="parques-aviso-tag">${esc(tag)}</span>
+            ${date ? `<span style="font-size:.86rem;color:#5a6b60;font-weight:500">📅 ${esc(date)}</span>` : ''}
+          </div>
+          <h2 style="font-size:1.65rem;margin-bottom:14px;line-height:1.2">${esc(title)}</h2>
+          <div style="font-size:1rem;line-height:1.7;color:#2c3e35;white-space:pre-line">${esc(desc)}</div>
+          ${galHtml}
+          ${linkHtml}
+        </div>
+      `;
+      $('#modal').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    const closeModal = () => {
+      $('#modal').hidden = true;
+      $('#mBody').innerHTML = '';
+      document.body.style.overflow = '';
+    };
+
+    $('.m-x').onclick = closeModal;
+    $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    loadData();
+  </script>
+</body>
+</html>

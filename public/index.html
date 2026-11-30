@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Turismo Concepción · Tucumán</title>
+  <meta name="description"
+    content="Sitio oficial de la Dirección de Turismo de Concepción, Tucumán: qué hacer, eventos, alojamientos, visitas guiadas y corredores turísticos.">
+  <link rel="icon" href="/img/turismo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=27">
+  <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+
+<body>
+  <div id="progress"></div>
+  <header id="nav">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <img class="b-tur" src="/img/turismo.jpg" alt="Dirección de Turismo">
+      <img class="b-muni" id="muniLogo" src="/img/muni-blanco.png" alt="Municipalidad de Concepción">
+      <div class="brand-text">
+        <span class="brand-title">Dirección de Turismo</span>
+        <span class="brand-subtitle"><span class="brand-dot" aria-hidden="true"></span>de Concepción</span>
+      </div>
+    </a>
+    <div class="lang-wrap">
+      <label class="sr-only" for="langSelect">Idioma</label>
+      <select id="langSelect" aria-label="Seleccionar idioma">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <button id="btnLiveCam" class="nav-live-btn" aria-label="Ver cámara en vivo" type="button">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="live-text">EN VIVO</span>
+    </button>
+    <nav id="menu">
+      <a href="#inicio">Inicio</a><a href="#eventos">Eventos</a><a href="#noticias">Novedades</a><a
+        href="#info">Información</a>
+      <a href="#visitas">Visitas guiadas</a><a href="#alojamientos">Alojamientos</a><a
+        href="#gastronomia">Gastronomía</a><a href="#corredores">Corredores</a><a href="#parques">Parque Nacional</a><a
+        href="#historia">Historia</a><a href="#nosotros">Quiénes somos</a>
+    </nav>
+    <button id="burger" aria-label="Menú"><span></span><span></span></button>
+  </header>
+  <div id="menuBackdrop" aria-hidden="true"></div>
+
+  <section id="inicio" class="hero">
+    <div class="slides" id="slides"></div>
+    <div class="hero-fallback" id="fallback"><i></i><i></i><i></i></div>
+    <div class="shade"></div>
+    <div class="hero-in">
+      <p class="kicker">Concepción · Tucumán · Argentina</p>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub" class="lead"></p>
+      <a id="heroBtn" class="btn" href="#quehacer"></a>
+    </div>
+    <div class="dots" id="dots"></div>
+    <svg class="ridge r1" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path
+        d="M0 120 L120 70 L240 110 L380 40 L520 100 L640 60 L780 120 L920 50 L1060 105 L1200 60 L1330 100 L1440 70 V200 H0Z" />
+    </svg>
+    <svg class="ridge r2" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 150 L150 100 L300 140 L450 90 L600 135 L760 85 L900 140 L1050 95 L1200 135 L1440 100 V200 H0Z" />
+    </svg>
+  </section>
+
+  <main>
+    <section id="quehacer" class="sec">
+      <div class="wrap">
+        <h2 class="rv" data-i18n="quehacerTitle">Qué hacer en Concepción</h2>
+        <p class="sub rv" data-i18n="quehacerSub">Naturaleza, museos y rincones para recorrer.</p>
+        <div class="grid g-attr" id="atractivos"></div>
+      </div>
+    </section>
+
+    <section class="band" id="band"><video id="bandVideo" muted loop playsinline></video>
+      <div class="band-in rv">
+        <h2 id="bandTitle"></h2>
+        <p id="bandText"></p>
+      </div>
+    </section>
+
+    <section id="eventos" class="sec tint">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 data-i18n="eventosTitle">Eventos y agenda</h2>
+        </div>
+        <div class="event-carousel" id="eventosRow" aria-label="Eventos y agenda"></div>
+      </div>
+    </section>
+
+    <section id="noticias" class="sec">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 data-i18n="noticiasTitle">Novedades</h2>
+          <div class="arrows"><button data-t="noticiasRow" data-d="-1" aria-label="Anterior">‹</button><button
+              data-t="noticiasRow" data-d="1" aria-label="Siguiente">›</button></div>
+        </div>
+        <div class="row" id="noticiasRow"></div>
+      </div>
+    </section>
+
+    <section id="info" class="sec dark">
+      <div class="wrap">
+        <div class="info-sec-header">
+          <div>
+            <h2 class="rv" data-i18n="infoTitle">Información relevante</h2>
+            <p class="sub rv" data-i18n="infoSub">Todo lo que necesitás saber antes de venir.</p>
+          </div>
+        </div>
+        <svg style="visibility: hidden; width: 0; height: 0; position: absolute;" aria-hidden="true">
+          <defs>
+            <linearGradient id="gradient-full" x1="0%" y1="0%" x2="120%" y2="120%">
+              <stop offset="0%" stop-color="#ffffff"></stop>
+              <stop offset="100%" stop-color="#ffffff00"></stop>
+            </linearGradient>
+            <linearGradient id="gradient-half" x1="-50%" y1="-50%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"></stop>
+              <stop offset="100%" stop-color="#ffffff00"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="grid g-info" id="infoGrid"></div>
+      </div>
+    </section>
+
+    <section id="visitas" class="sec">
+      <div class="wrap">
+        <h2 class="rv" data-i18n="visitasTitle">Visitas guiadas</h2>
+        <p class="sub rv" data-i18n="visitasSub">Recorridos con guías de la Dirección de Turismo.</p>
+        <div id="visitasList"></div>
+      </div>
+    </section>
+
+    <section id="alojamientos" class="sec tint">
+      <div class="wrap">
+        <h2 class="rv" data-i18n="alojamientosTitle">Alojamientos</h2>
+        <p class="sub rv" data-i18n="alojamientosSub">Dónde quedarte durante tu visita.</p>
+        <div class="grid g-attr" id="alojGrid"></div>
+      </div>
+    </section>
+
+    <section id="gastronomia" class="sec">
+      <div class="wrap">
+        <h2 class="rv" data-i18n="gastronomiaTitle">Gastronomía</h2>
+        <p class="sub rv" data-i18n="gastronomiaSub">Sabores locales para disfrutar durante la visita.</p>
+        <div class="grid g-attr" id="gastronomiaGrid"></div>
+      </div>
+    </section>
+
+    <section id="corredores" class="sec">
+      <div class="wrap">
+        <h2 class="rv" data-i18n="corredoresTitle">Corredores turísticos</h2>
+        <p class="sub rv" data-i18n="corredoresSub">Rutas temáticas para recorrer la zona.</p>
+        <div class="grid g-cor" id="corGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== PARQUE NACIONAL ACONQUIJA ========== -->
+    <section id="parques" class="sec parques-section">
+      <div class="parques-hero">
+        <div class="parques-hero-carousel" id="parquesBannerCarousel">
+          <div class="parques-banner-slides" id="parquesBannerSlides"></div>
+          <div class="parques-banner-dots" id="parquesBannerDots"></div>
+          <button class="parques-banner-arrow parques-banner-prev" type="button" aria-label="Banner anterior"
+            id="parquesBannerPrev">‹</button>
+          <button class="parques-banner-arrow parques-banner-next" type="button" aria-label="Banner siguiente"
+            id="parquesBannerNext">›</button>
+          <div class="parques-hero-overlay">
+            <div class="parques-hero-identity">
+              <img src="/img/parque-aconquija-logo.jpg" alt="Logo Parque Nacional Aconquija" class="parques-logo">
+              <div class="parques-hero-text">
+                <span class="parques-kicker">Administración de Parques Nacionales · Argentina</span>
+                <h2 class="parques-hero-title">Parque Nacional Aconquija</h2>
+                <p class="parques-hero-sub">Intendencia — Concepción, Tucumán</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- Acerca de -->
+        <div class="parques-about rv" id="parquesAcercaBlock">
+          <div class="parques-about-main">
+            <span class="parques-block-badge">🌿 Acerca de</span>
+            <h3>El Parque Nacional Aconquija y su Intendencia</h3>
+            <p class="parques-about-lead">
+              Creado para resguardar uno de los paisajes más imponentes del norte argentino, el <strong>Parque Nacional
+              Aconquija</strong> protege más de <strong>94.000 hectáreas</strong> de selvas de Yungas y cumbres
+              altoandinas en las sierras del Aconquija, nacientes de ríos vitales y hogar del sitio arqueológico
+              <em>La Ciudacita</em>.
+            </p>
+            <p class="parques-about-text">
+              Su administración territorial está a cargo de la <strong>Intendencia del Parque Nacional Aconquija</strong>
+              (Administración de Parques Nacionales), con sede operativa en <strong>Concepción, Tucumán</strong>.
+              Desde allí se coordina el cuerpo de guardaparques, la conservación de la biodiversidad, el mantenimiento
+              de portales y senderos, el registro obligatorio de visitantes y la atención e información al público.
+            </p>
+          </div>
+          <div class="parques-about-pillars">
+            <div class="parques-pillar">
+              <span class="parques-pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+              <div>
+                <strong>Conservación</strong>
+                <p>Preservación de las ecorregiones Yungas y Altos Andes, flora, fauna y cuencas hídricas.</p>
+              </div>
+            </div>
+            <div class="parques-pillar">
+              <span class="parques-pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+              <div>
+                <strong>Intendencia</strong>
+                <p>Gestión operativa, cuerpo de guardaparques y atención al visitante en Concepción.</p>
+              </div>
+            </div>
+            <div class="parques-pillar">
+              <span class="parques-pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+              <div>
+                <strong>Uso Público</strong>
+                <p>Habilitación de portales, senderos, control de accesos y registro para alta montaña.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info institucional -->
+        <div class="parques-info-strip rv">
+          <div class="parques-info-card">
+            <span class="parques-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><strong>Dirección</strong><span>Raúl Alfonsín 1400 (entre Av. Las Américas y Ernesto Padilla)<br>CP T4146 · Concepción, Tucumán</span></div>
+          </div>
+          <div class="parques-info-card">
+            <span class="parques-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div><strong>Teléfono</strong><span>+54 3865 35-8562</span></div>
+          </div>
+          <div class="parques-info-card">
+            <span class="parques-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <div><strong>Email</strong><span><a href="mailto:aconquija@apn.gob.ar">aconquija@apn.gob.ar</a></span></div>
+          </div>
+          <div class="parques-info-card parques-info-card--link">
+            <span class="parques-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></span>
+            <div><strong>Instagram</strong><span><a href="https://www.instagram.com/parquenacionalaconquija/" target="_blank" rel="noopener">@parquenacionalaconquija ↗</a></span></div>
+          </div>
+          <div class="parques-info-card">
+            <span class="parques-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <div><strong>Horario de atención</strong><span>Lunes a viernes · 8:00 a 15:00 hs</span></div>
+          </div>
+          <div class="parques-info-card parques-info-card--link">
+            <span class="parques-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <div><strong>Sitio oficial</strong><span><a
+                href="https://www.argentina.gob.ar/parquesnacionales/region-noroeste/parque-nacional-aconquija"
+                target="_blank" rel="noopener">Parque Nacional Aconquija ↗</a></span></div>
+          </div>
+          <div class="parques-info-card">
+            <span class="parques-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span>
+            <div><strong>Superficie</strong><span>94.000 hectáreas · Ecorregiones: Yungas y Altos Andes</span></div>
+          </div>
+        </div>
+
+        <!-- Información y novedades unificadas de la Intendencia -->
+        <div class="parques-block rv" id="parquesInfoBlock">
+          <div class="parques-block-header">
+            <span class="parques-block-badge">📢 Información y Novedades</span>
+            <h3>Información de la Intendencia</h3>
+            <p class="parques-block-sub">Comunicados oficiales, novedades del parque, estado de caminos, ríos, senderos
+              habilitados y avisos importantes para visitantes.</p>
+          </div>
+          <div id="parquesAvisosGrid" class="parques-avisos-grid"></div>
+          <div id="parquesVerMasAction" class="parques-ver-mas-action" style="display: none;">
+            <a href="/parque-nacional" target="_blank" rel="noopener" class="parques-btn-ver-todas">
+              Ver todas las publicaciones <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Nota registro -->
+        <div class="parques-registro-nota rv">
+          <span>⚠️</span>
+          <div>
+            <strong>Registro y guías obligatorios:</strong> Se exige registro previo para realizar caminatas y se
+            requiere guía habilitado en circuitos de alta montaña o exigentes (como La Ciudadita).
+            Consultá siempre el estado de caminos y ríos antes de iniciar tu travesía.
+            <a href="https://www.argentina.gob.ar/parquesnacionales/region-noroeste/parque-nacional-aconquija"
+              target="_blank" rel="noopener">Más información en el sitio oficial ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================= -->
+
+    <section id="historia" class="sec historia-stars-sec">
+      <div class="historia-stars-bg" aria-hidden="true">
+        <div id="hStars1"></div>
+        <div id="hStars2"></div>
+        <div id="hStars3"></div>
+      </div>
+      <div class="wrap historia-wrap">
+        <h2 class="rv historia-title">Historia de la ciudad</h2>
+        <p class="sub rv historia-sub">Recuerdos, hitos y fotos de la historia de Concepción.</p>
+        <div class="grid g-attr" id="historiaGrid"></div>
+      </div>
+    </section>
+
+    <section class="sec insta-section">
+      <div class="wrap">
+        <div class="insta-header">
+          <h2>Últimas publicaciones</h2>
+          <a id="instaLink" href="https://www.instagram.com/turismoconcepcion.tuc/" target="_blank" rel="noopener">Ver
+            en Instagram</a>
+        </div>
+        <div class="insta-frame-wrap">
+          <iframe id="instaFeed" title="Últimas publicaciones de Instagram" loading="lazy" allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div id="instaFallback" class="insta-fallback">No se pudo cargar el feed de Instagram en este momento. Podés
+            verlo directamente en la cuenta oficial.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec director-section">
+      <div class="wrap">
+        <div class="director-card rv" id="directorProfile"></div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="sec dark">
+      <div class="wrap about">
+        <div class="about-img rv" id="aboutImg"></div>
+        <div class="rv">
+          <h2 id="aboutTitle" data-i18n="nosotrosTitle">Quiénes somos</h2>
+          <div id="aboutText" class="prose"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <section class="footer-identity" aria-labelledby="footerCityTitle">
+        <div class="footer-identity-shade"></div>
+        <div class="footer-identity-content">
+          <h2 id="footerCityTitle" class="sr-only">Municipalidad de Concepción</h2>
+          <img src="/img/muni-footer.png" class="footer-muni-logo" alt="Municipalidad de Concepción">
+          <p class="footer-kicker">Concepción · Tucumán</p>
+          <ul id="footerContact" class="footer-contact"></ul>
+        </div>
+      </section>
+      <nav class="footer-column footer-institutional" aria-label="Institucional">
+        <h2>Institucional</h2>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#eventos">Eventos y agenda</a></li>
+          <li><a href="#noticias">Novedades</a></li>
+          <li><a href="#info">Información</a></li>
+          <li><a href="#visitas">Visitas guiadas</a></li>
+          <li><a href="#nosotros">Quiénes somos</a></li>
+        </ul>
+      </nav>
+      <section class="footer-column footer-discover" aria-label="Redes y enlaces de interés">
+        <h2>Encontranos en</h2>
+        <div id="footerSocial" class="footer-social"></div>
+        <h2 class="footer-interest-title">Links de interés</h2>
+        <ul id="footerInterest" class="footer-interest"></ul>
+      </section>
+      <section class="footer-map-column" aria-label="Ubicación de la oficina de turismo">
+        <div class="map-box">
+          <div class="map-header"><span id="mapTitle" data-i18n="mapTitle">Oficina de turismo</span><button
+              class="map-btn" id="mapToggle" type="button" data-i18n="mapExpand">Ampliar</button></div>
+          <div id="map"></div>
+        </div>
+      </section>
+    </div>
+    <div class="footer-brand-row">
+      <div class="wrap footer-brands">
+        <img src="/img/muni-footer.png" class="footer-brand-muni" alt="Municipalidad de Concepción">
+        <span class="footer-brand-divider" aria-hidden="true"></span>
+        <img src="/img/turismo-footer.jpg" class="footer-brand-tourism" alt="Dirección de Turismo">
+        <span class="footer-brand-divider" aria-hidden="true"></span>
+        <span class="footer-slogan">Descubrí Concepción</span>
+      </div>
+    </div>
+    <p class="copy">© <span id="yr"></span> Municipalidad de Concepción · Dirección de Turismo · Concepción, Tucumán · Todos los derechos reservados.</p>
+  </footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="m-box"><button class="m-x" aria-label="Cerrar">×</button>
+      <div id="mBody"></div>
+    </div>
+  </div>
+  <div id="mapModal" class="map-modal" hidden>
+    <div class="map-modal-box"><button class="map-close" aria-label="Cerrar mapa">×</button><iframe id="mapModalFrame"
+        title="Mapa ampliado" loading="lazy" allowfullscreen></iframe></div>
+  </div>
+  <div id="liveCamModal" class="live-modal" hidden>
+    <div class="live-modal-box">
+      <div class="live-modal-header">
+        <div class="live-modal-title-wrap">
+          <span class="live-modal-pill"><span class="live-dot"></span> EN VIVO</span>
+          <h3 id="liveCamModalTitle" class="live-modal-title">Cámara en Vivo · Concepción</h3>
+        </div>
+        <button class="live-modal-close" id="liveModalClose" aria-label="Cerrar cámara en vivo">×</button>
+      </div>
+      <div class="live-modal-body" id="liveModalBody"></div>
+      <div class="live-modal-footer">
+        <p id="liveCamModalDesc" class="live-modal-desc">Transmisión en directo desde la ciudad de Concepción, Tucumán.
+        </p>
+        <a id="liveCamYtLink" class="live-yt-link" href="#" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+  <script src="/app.js?v=27"></script>
+</body>
+
+</html>

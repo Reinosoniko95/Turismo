@@ -1,0 +1,867 @@
+{
+  "settings": {
+    "heroTitle": "Concepción, la Perla del Sur",
+    "heroSubtitle": "Yungas, historia, motores y gente cálida al sur de Tucumán.",
+    "heroBtnText": "Descubrí qué hacer",
+    "bgVideo": "/uploads/1793884010409-77502a.jpg",
+    "bgTitle": "Vení a vivir Concepción",
+    "bgText": "Naturaleza, cultura y tradiciones a un paso.",
+    "aboutTitle": "Quiénes somos",
+    "aboutText": "Somos la Dirección de Turismo de la Municipalidad de Concepción, Tucumán. Trabajamos para que cada visitante encuentre acá una experiencia propia: naturaleza de Yungas, patrimonio, historia y una agenda cultural durante todo el año.\n\nNuestra oficina de informes te espera en Plaza Mitre para ayudarte a armar tu recorrido.",
+    "aboutImage": "/uploads/1794399378367-62cd10.jpg",
+    "directorName": "Lic. Gerardo Cruz",
+    "directorRole": "Director de Turismo Municipal de Concepción",
+    "directorTitle": "Director de Turismo Municipal de Concepción",
+    "directorBio": "Soy el Lic. Gerardo Cruz, Director de Turismo de Concepción y coordinador del Complejo Samay Cochuna. Licenciado en Gestión Ambiental y Ecología y docente universitario, lidero las acciones orientadas al desarrollo turístico sustentable de nuestra ciudad, impulsando la preservación del patrimonio natural, histórico y cultural, y posicionando a la Perla del Sur como un destino destacado de la región.",
+    "directorImage": "/uploads/1793891479674-9a887c.png",
+    "directorGallery": [
+      {
+        "type": "image",
+        "url": "/uploads/1793892945727-9998ef.png",
+        "text": "Les presentamos al equipo humano que trabaja día a día para mantener, cuidar y mejorar las instalaciones de nuestro querido predio Samay Cochuna.   Gracias a su dedicación, esfuerzo y compromiso constante, cada espacio se encuentra óptimamente preparado para recibir a quienes nos visitan y disfrutan de este entorno natural único. Cada mejora, cada detalle y cada rincón reflejan el trabajo diario de personas que ponen todo su empeño para que Samay Cochuna siga creciendo y brindando experiencias inolvidables a vecinos y turistas.   Porque detrás de cada sendero, cada espacio verde y cada momento compartido en la montaña, hay un gran equipo haciendo posible que este lugar luzca cada día más hermoso."
+      }
+    ],
+    "address": "Plaza Mitre, Concepción, Tucumán",
+    "phone": "",
+    "email": "turismo@concepcion.gob.ar",
+    "whatsapp": "3865-860000",
+    "hours": "Todos los días de 8:00 a 13:00 y de 16:30 a 21:30 hs",
+    "instagram": "https://www.instagram.com/turismoconcepcion.tuc/",
+    "facebook": "https://www.facebook.com/p/Direcci%C3%B3n-de-Turismo-Concepci%C3%B3n-100089261715825/",
+    "web": "https://www.concepcion.gob.ar/",
+    "mapUrl": "https://www.google.com/maps?q=Plaza+Mitre+Concepci%C3%B3n+Tucum%C3%A1n&output=embed",
+    "liveCamActive": "1",
+    "liveCamTitle": "Cámara en Vivo · Plaza Mitre",
+    "liveCamUrl": "https://www.youtube.com/watch?v=GmLSHqPmY30",
+    "liveCamDesc": "Transmisión en directo desde Plaza Mitre en la ciudad de Concepción, Tucumán.",
+    "galleryText_0": "Les presentamos al equipo humano que trabaja día a día para mantener, cuidar y mejorar las instalaciones de nuestro querido predio Samay Cochuna.   Gracias a su dedicación, esfuerzo y compromiso constante, cada espacio se encuentra óptimamente preparado para recibir a quienes nos visitan y disfrutan de este entorno natural único. Cada mejora, cada detalle y cada rincón reflejan el trabajo diario de personas que ponen todo su empeño para que Samay Cochuna siga creciendo y brindando experiencias inolvidables a vecinos y turistas.   Porque detrás de cada sendero, cada espacio verde y cada momento compartido en la montaña, hay un gran equipo haciendo posible que este lugar luzca cada día más hermoso. ",
+    "pnKicker": "Administración de Parques Nacionales · Argentina",
+    "pnTitle": "Parque Nacional Aconquija",
+    "pnSubtitle": "Intendencia — Concepción, Tucumán",
+    "pnAboutTitle": "El Parque Nacional Aconquija y su Intendencia",
+    "pnAboutLead": "Creado para resguardar uno de los paisajes más imponentes del norte argentino, el Parque Nacional Aconquija protege más de 94.000 hectáreas de selvas de Yungas y cumbres altoandinas en las sierras del Aconquija, nacientes de ríos vitales y hogar del sitio arqueológico La Ciudacita.",
+    "pnAboutText": "Su administración territorial está a cargo de la Intendencia del Parque Nacional Aconquija (Administración de Parques Nacionales), con sede operativa en Concepción, Tucumán. Desde allí se coordina el cuerpo de guardaparques, la conservación de la biodiversidad, el mantenimiento de portales y senderos, el registro obligatorio de visitantes y la atención e información al público.",
+    "pnPillar1Title": "Conservación",
+    "pnPillar1Text": "Preservación de las ecorregiones Yungas y Altos Andes, flora, fauna y cuencas hídricas.",
+    "pnPillar2Title": "Intendencia",
+    "pnPillar2Text": "Gestión operativa, cuerpo de guardaparques y atención al visitante en Concepción.",
+    "pnPillar3Title": "Uso Público",
+    "pnPillar3Text": "Habilitación de portales, senderos, control de accesos y registro para alta montaña.",
+    "pnAddress": "Raúl Alfonsín 1400 (entre Av. Las Américas y Ernesto Padilla)\nCP T4146 · Concepción, Tucumán",
+    "pnPhone": "+54 3865 35-8562",
+    "pnEmail": "aconquija@apn.gob.ar",
+    "pnHours": "Lunes a viernes · 8:00 a 15:00 hs",
+    "pnWebsiteLabel": "Parque Nacional Aconquija",
+    "pnWebsiteUrl": "https://www.argentina.gob.ar/parquesnacionales/region-noroeste/parque-nacional-aconquija",
+    "pnArea": "94.000 hectáreas · Ecorregiones: Yungas y Altos Andes",
+    "pnInstagram": "https://www.instagram.com/parquenacionalaconquija/"
+  },
+  "banners": [
+    {
+      "id": "a1de942dcd",
+      "title": "Concepción promocion",
+      "video": "/uploads/1793878517267-8e5cee.mp4",
+      "image": ""
+    },
+    {
+      "id": "ee523b52f2",
+      "title": "Concepción Tucumán prueba",
+      "video": "/uploads/1793878440303-e27a5e.mp4",
+      "image": ""
+    },
+    {
+      "id": "7526ec44ec",
+      "title": "Concepción YouTube",
+      "youtube": "https://www.youtube.com/watch?v=gIqZ7dGED-0",
+      "video": "",
+      "image": "",
+      "gallery": []
+    }
+  ],
+  "atractivos": [
+    {
+      "id": "a1",
+      "title": "Samay Cochuna",
+      "tag": "Naturaleza",
+      "place": "Concepción",
+      "description": "Espacio natural para disfrutar al aire libre, descansar y reconectar con el paisaje. Editá este texto desde el panel con la información oficial.",
+      "link": "",
+      "image": "/uploads/1793878557324-0324b6.jpg",
+      "video": ""
+    },
+    {
+      "id": "a2",
+      "title": "Parque Nacional Aconquija",
+      "tag": "Áreas protegidas",
+      "place": "Departamento Chicligasta",
+      "description": "Área protegida de selva de Yungas, ideal para el trekking, la observación de flora y fauna y el contacto con la montaña tucumana.",
+      "link": "https://www.youtube.com/watch?v=R1cWa94R72k&t=1s",
+      "image": "/uploads/1793878579118-7ffa8b.jpg",
+      "video": "",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795612026781-fc9fcc.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "a3",
+      "title": "Museo Nasif Estéfano",
+      "tag": "Museos",
+      "place": "Concepción",
+      "description": "Un homenaje a la historia del automovilismo y a uno de los grandes pilotos de Concepción, con autos y objetos de colección.",
+      "link": "",
+      "image": "/uploads/1793878695076-82f279.jpg",
+      "video": ""
+    },
+    {
+      "id": "a4",
+      "title": "Plaza Mitre",
+      "tag": "Patrimonio",
+      "place": "Centro de Concepción",
+      "description": "El corazón de la ciudad y sede de la oficina de informes turísticos. Punto de partida ideal para recorrer Concepción.",
+      "link": "",
+      "image": "/uploads/1793878815580-89e724.jpg",
+      "video": ""
+    }
+  ],
+  "eventos": [
+    {
+      "id": "c5bb75c40b",
+      "title": "Veni a disfrutar del festival del locro 11° edicion",
+      "date": "2026-11-04",
+      "place": "Predio Aero club",
+      "extra": "Desde las 10:00 hs. Entradas a la venta en boletería del predio y puntos autorizados.",
+      "description": "Vení a disfrutar de la tradicional fiesta gastronómica y cultural de nuestra ciudad. El festival contará con la competencia de los mejores cocineros locreros de la región, feria de artesanos, emprendedores y una cartelera con destacados artistas locales y nacionales en vivo.",
+      "link": "https://www.concepcion.gob.ar",
+      "image": "/uploads/1793879986382-c97d09.jpg",
+      "video": "/uploads/1793880016741-4eba10.mp4"
+    },
+    {
+      "id": "04461d3e43",
+      "title": "Payafest",
+      "date": "2026-11-10",
+      "place": "Palza Mitre",
+      "extra": "Horario 12.00 medio dia",
+      "description": "Ejemplo",
+      "link": "",
+      "image": "/uploads/1794323605510-1b33b2.jpg",
+      "video": "",
+      "gallery": [],
+      "publishFrom": "2026-11-10",
+      "publishUntil": "2026-12-30"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "n1",
+      "title": "Bienvenidos a la nueva web de Turismo Concepción",
+      "date": "2026-11-05",
+      "description": "Descubrí todo lo que la Perla del Sur tiene para ofrecerte. Desde este espacio digital vas a poder conocer los principales atractivos turísticos, la agenda de eventos en vivo, opciones de alojamiento, paseos guiados y propuestas culturales de nuestra ciudad de manera rápida y directa",
+      "link": "",
+      "image": "/uploads/1793881019699-2a4454.jpg",
+      "video": "/uploads/1793881426430-b8a68f.mp4"
+    }
+  ],
+  "formularios": [
+    {
+      "id": "f075d5c704",
+      "title": "Inscripción: Carrera en Pista de Atletismo",
+      "description": "¡Súmate a la jornada atlética en nuestra pista municipal! Veni a poner a prueba tus tiempos en un evento deportivo pensado para atletas locales y aficionados de todas las edades. Contaremos con diversas categorías y cronometraje. ¡Inscribirte completando el formulario a continuación!",
+      "googleFormUrl": "",
+      "formConfig": {
+        "questions": [
+          {
+            "id": "24fdfdf2-2307-483f-bf45-4b739cd4f995",
+            "label": "Nombre completo",
+            "type": "text",
+            "required": true,
+            "options": [
+              "Opción 1",
+              "Opción 2"
+            ]
+          },
+          {
+            "id": "d8554749-e36c-4018-bce7-b95df4579d13",
+            "label": "Teléfono / WhatsApp",
+            "type": "tel",
+            "required": true,
+            "options": [
+              "Opción 1",
+              "Opción 2"
+            ]
+          }
+        ]
+      },
+      "image": "/uploads/1793972994789-455d7c.jpg",
+      "video": "",
+      "gallery": [],
+      "promoBanner": "1",
+      "startDate": "2026-11-06",
+      "endDate": "2026-11-26",
+      "maxParticipants": "30",
+      "closedText": "Formulario cerrado",
+      "publishFrom": "2026-11-22",
+      "publishUntil": "2026-12-26"
+    }
+  ],
+  "info": [
+    {
+      "id": "i1",
+      "title": "Oficina de informes",
+      "tag": "ℹ️",
+      "description": "Nuestra principal boca de atención presencial se encuentra ubicada en el corazón de la ciudad, en la histórica Plaza Mitre. Te invitamos a acercarte para recibir asesoramiento personalizado de nuestros guías, mapas detallados de la región, folletería institucional y recomendaciones exclusivas sobre los mejores circuitos de las Yungas, circuitos históricos y propuestas gastronómicas locales. También podes comunicarte telefónicamente al 3865-860000 para planificar tu visita con anticipación.",
+      "link": "",
+      "image": "/uploads/1794326653174-15b350.jpg",
+      "gallery": [],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "i2",
+      "title": "Cómo llegar",
+      "tag": "🧭",
+      "description": "Concepción se encuentra estratégicamente ubicada en el sur de la provincia de Tucumán, funcionando como el portal de ingreso a los atractivos de las Yungas y los valles del sur. El acceso principal y más directo es a través de la calle San Martin intersección con Ruta nacional Nacional 38, una vía totalmente asfaltada y de rápida conexión que la vincula con San Miguel de Tucumán (a unos 85 km hacia el norte) y con las provincias vecinas de Catamarca. Si viajas en transporte público, la ciudad cuenta con una moderna terminal de ómnibus con frecuencias diarias desde distintos puntos de la provincia.",
+      "link": "",
+      "image": "/uploads/1794326788825-9976f1.jpg",
+      "gallery": [],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "i3",
+      "title": "Emergencias",
+      "tag": "🚑",
+      "description": "Tu seguridad es una prioridad durante toda tu estadía en la ciudad. Para garantizar una respuesta rápida ante cualquier eventualidad, contas con los servicios operativos las 24 horas: el Hospital Regional de Concepción para asistencia médica, la Policía de Tucumán, los Bomberos Voluntarios y Defensa Civil. Además, la ciudad cuenta con el programa «Ojos en Alerta», un sistema de seguridad ciudadana basado en la participación vecinal y turística mediante WhatsApp al numero 3865577783, que te permite reportar situaciones sospechosas o emergencias directamente con el centro de monitoreo municipal para una intervención inmediata.",
+      "link": "",
+      "image": "/uploads/1794326846889-286eb0.jpg",
+      "gallery": [],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "i4",
+      "title": "Mejor época para visitar",
+      "tag": "🌿",
+      "description": "Gracias a su clima subtropical con estación seca, Concepción y las puertas de las Yungas se pueden disfrutar durante todo el año, aunque cada estación ofrece una experiencia diferente. Entre mayo y noviembre (temporada seca), el clima templado y los días despejados son ideales para realizar trekking, turismo aventura y excursiones al aire libre con total comodidad. Por su parte, entre diciembre y abril (temporada de verano), las Yungas despliegan todo su esplendor verde, con ríos caudalosos y una vegetación exuberante. Te recomendamos llevar calzado cómodo para caminatas, protector solar y ropa ligera, sumando una campera liviana para las noches frescas de la zona serrana.",
+      "link": "",
+      "image": "/uploads/1794326918235-ecd942.jpg",
+      "gallery": [],
+      "publishFrom": "",
+      "publishUntil": ""
+    }
+  ],
+  "visitas": [
+    {
+      "id": "v-circuito-urbano",
+      "title": "CIRCUITO HISTÓRICO Y CULTURAL URBANO",
+      "place": "Punto de encuentro: Plaza Mitre (Frente al monumento)",
+      "extra": "Jueves y viernes 17:00 hs · 2 hs de duración · Peatonal libre y gratuito",
+      "description": "Un recorrido guiado a pie por el casco céntrico de la Perla del Sur. Visitamos los monumentos más emblemáticos de la ciudad, la centenaria Iglesia Catedral Inmaculada Concepción, el Museo del Automovilismo Nasif Estéfano, el edificio municipal y el Paseo de los Artesanos, descubriendo la rica historia y anécdotas de nuestros pioneros.",
+      "mapUrl": "",
+      "link": "",
+      "image": "/uploads/1793878815580-89e724.jpg",
+      "video": "",
+      "startPoint": "Plaza Mitre (Punto de encuentro)",
+      "poiPoints": [
+        {
+          "name": "Catedral Inmaculada Concepción",
+          "desc": "Templo histórico inaugurado a fines del siglo XIX, hito arquitectónico y espiritual de Concepción."
+        },
+        {
+          "name": "Museo Municipal del Automovilismo Nasif Estéfano",
+          "desc": "Espacio en honor al legendario piloto campeón argentino, con sus trofeos, autos de carrera y fotos históricas."
+        },
+        {
+          "name": "Edificio Municipal de Concepción",
+          "desc": "Sede histórica de gobierno de la ciudad, con estilo arquitectónico cívico patrimonial."
+        }
+      ],
+      "endPoint": "Paseo de los Poetas y Artesanos (Cierre)"
+    },
+    {
+      "id": "v2",
+      "title": "DE CONCEPCIÓN A COCHUNA",
+      "place": "Punto de salida terminal de ómnibus de la ciudad de concepción",
+      "extra": "Salida sábados y domingos a las 08:00 hs. Cupos limitados. Consultar tarifa.",
+      "description": "Viví una experiencia única adentrándote en las Yungas tucumanas. Recorremos senderos de montaña, miradores naturales y el área protegida con guías especializados. Incluye charla de interpretación ambiental y asistencia permanente",
+      "link": "",
+      "image": "/uploads/1793885360164-f20b17.jpg",
+      "video": "",
+      "startPoint": "Terminal de Ómnibus de Concepción (Punto de salida)",
+      "poiPoints": "[{\"name\":\"Portal de las Yungas (Ruta Provincial 365)\",\"desc\":\"Ingreso a la selva subtropical con exuberante vegetación y avistaje de flora autóctona.\"},{\"name\":\"Alpachiri y Mirador del Río Cochuna\",\"desc\":\"Parada panorámica hacia las cumbres del Clavillo y aguas cristalinas de deshielo.\"}]",
+      "endPoint": "Complejo Turístico Samay Cochuna (Llegada y senderismo)",
+      "mapUrl": "",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795610894838-3c8d4d.png",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795610911589-36f00b.jpeg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795610924695-75ce0f.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    }
+  ],
+  "alojamientos": [
+    {
+      "id": "h1",
+      "title": "Hotel Libertador",
+      "tag": "Hotel",
+      "place": "Dirección: España 1714 (esquina Lamadrid), Concepción, Tucumán. Está a unos 200 metros de la Plaza Mitre, la plaza principal de la ciudad.",
+      "extra": " 3865425001 ",
+      "description": "El Hotel Libertador es un tradicional y práctico establecimiento de hospedaje en la ciudad de Concepción, ideal tanto para viajeros de negocios como para turistas. Ofrece habitaciones funcionales de cálida ambientación, servicio de comedor y bar interno, brindando una estancia cómoda con una excelente atención en el sur tucumano.",
+      "link": "",
+      "image": "/uploads/1793892905445-ed4451.jpg",
+      "galleryText_0": "",
+      "gallery": []
+    },
+    {
+      "id": "45fa8826f2",
+      "title": "Hotel Mirador del Centro",
+      "tag": "Hotel / Alojamiento",
+      "place": "Dirección: Nasif Estéfano 31 (frente a la plaza principal), Concepción, Tucumán.",
+      "extra": "Teléfono: 03865 42-1053 | WhatsApp: 3816557199",
+      "description": "Alojamiento ubicado frente a la plaza principal de la ciudad, ideal para visitantes que buscan una opción cómoda y accesible en el centro de Concepción.",
+      "link": "https://miradordelcentro.jimdofree.com/",
+      "image": "/uploads/1793967875424-8161bc.jpg",
+      "gallery": []
+    },
+    {
+      "id": "7554406548",
+      "title": "Las Yungas Alojamiento",
+      "tag": "Hotel / Alojamiento",
+      "place": "Cristóbal Colón 61, Concepción, Tucumán.",
+      "extra": "Teléfono: 03865 69-4165",
+      "description": "Las Yungas Alojamiento ofrece un espacio cómodo de hospedaje ubicado en la zona céntrica de la ciudad.\n\nEnlace (opcional): (Dejar en blanco o a",
+      "link": "",
+      "image": "/uploads/1793968045561-39fdf4.jpg",
+      "gallery": []
+    }
+  ],
+  "gastronomia": [
+    {
+      "id": "bef8890fbc",
+      "title": "Gaucho Parrilla",
+      "tag": "Restaurante / Gastronomía",
+      "place": "Dirección: España 608, Concepción, Tucumán",
+      "extra": "Consultar horarios y disponibilidad local.",
+      "description": "Clásica opción gastronómica de la ciudad, ideal para disfrutar de excelentes cortes de carne a la parrilla y platos tradicionales en un ambiente familiar.",
+      "link": "https://www.instagram.com/gaucho_parrillada/?hl=es",
+      "image": "/uploads/1793968269165-9e58a2.jpg",
+      "gallery": []
+    },
+    {
+      "id": "3f62333858",
+      "title": "Restaurant Julian",
+      "tag": "Restaurante / Gastronomía",
+      "place": "Dirección: Concepción, Tucumán.",
+      "extra": "Teléfono: 03865 42-7234 | Horarios: Lunes a viernes de 12:00 a 15:00 y de 21:00 a 00:00 hs; sábados de 12:00 a 15:30 y de 21:00 a 01:30 hs; domingos de 12:00 a 15:30 hs.",
+      "description": "Espacio gastronómico muy concorrido y bien valorado por los visitantes, ideal para disfrutar de platos tradicionales, minutas y opciones variadas de cocina en un ambiente familiar.",
+      "link": "https://www.facebook.com/p/Juli%C3%A1n-Restaurant-100063704615759/?locale=es_LA",
+      "image": "/uploads/1793968474257-8985fc.jpg",
+      "gallery": []
+    },
+    {
+      "id": "e7da85b4c3",
+      "title": "Don Pepe Botella",
+      "tag": "Bar / Gastronomía / Fiambrería",
+      "place": "Dirección: Francia 1535, Concepción, Tucumán.",
+      "extra": "Teléfono: 3865348245 | Servicio de delivery",
+      "description": "Fiambrería, bar y servicio para eventos. Un punto ideal para disfrutar de picadas, buenos momentos y servicio de entrega a domicilio en la ciudad.",
+      "link": "https://www.instagram.com/don_pepebotella/",
+      "image": "/uploads/1793968642172-c2a52c.jpg",
+      "gallery": []
+    },
+    {
+      "id": "116b0ae6fb",
+      "title": "Antonino's Bar",
+      "tag": "Bar / Sándwiches / Tragos / Gastronomía",
+      "place": "Dirección: Shipton y La Rioja, Concepción, Tucumán.",
+      "extra": "Horarios: Martes a domingo desde las 20:00 hs | WhatsApp: Escribinos al wsp",
+      "description": "Tu nuevo lugar favorito. Un espacio ideal para disfrutar de ricos tragos, comidas, pollo frito, sándwiches y excelente ambiente en la ciudad",
+      "link": "https://www.instagram.com/antoninos.bar.ok/",
+      "image": "/uploads/1793968811059-327d88.jpg",
+      "gallery": []
+    },
+    {
+      "id": "e7847dcb81",
+      "title": "Kanguro's Resto Bar",
+      "tag": "Resto Bar / Gastronomía / Pizza / Sándwiches",
+      "place": "Dirección: San Juan 151, Concepción, Tucumán.",
+      "extra": "Horarios: Todos los días desde 8:00 a 1:30 hs",
+      "description": "Viví el momento, comé rico y sentite como en casa. Pizza, sándwiches, amigos y la mejor onda en la ciudad.",
+      "link": "https://www.instagram.com/kanguro.concepcion/?hl=es",
+      "image": "/uploads/1793969132977-2313d4.png",
+      "gallery": []
+    },
+    {
+      "id": "2c080fb82d",
+      "title": "El Patio Cabrón",
+      "tag": "Bar / Gastronomía / Resto Bar",
+      "place": "Dirección: Nasif Estéfano 127, Concepción, Tucumán.",
+      "extra": "Consultar disponibilidad y horarios locales.",
+      "description": "Un espacio gastronómico ideal para disfrutar de comidas, sándwiches, bebidas y un excelente ambiente en la ciudad.",
+      "link": "https://www.instagram.com/elpatio.cabron/",
+      "image": "/uploads/1793969274769-c8dc09.jpg",
+      "gallery": []
+    },
+    {
+      "id": "fe7e4b120e",
+      "title": "Napoleón Restaurante",
+      "tag": "Restaurante / Parrilla / Pastas / Pescados",
+      "place": "Dirección: Concepción, Tucumán.",
+      "extra": "Takeaway / Gastronomía & Tradición",
+      "description": "Especialistas en carnes a la parrilla, pastas y pescados. Un espacio dedicado a la gastronomía y la tradición con excelentes platos para disfrutar.",
+      "link": "https://www.instagram.com/napoleonresto/",
+      "image": "/uploads/1793969402750-439789.jpg",
+      "gallery": []
+    }
+  ],
+  "corredores": [
+    {
+      "id": "c1",
+      "title": "PARQUE NACIONAL ACONQUIJA",
+      "extra": "Naturaleza · Trekking",
+      "description": "A él podremos acceder desde Concepción con la misma RP365 y se ubica el la ladera oriental de los Cerros Nevados del Aconquija.\nDesarrollado entre los 850 y 5500 metros de altura, posee una superficie aproximada de 10.000 has, fue creado en el año 1995 con el objetivo de proteger la selva, el bosque de montana y del bioma altoandino.",
+      "link": "",
+      "image": "/uploads/1793888016286-d5eaf7.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795612098160-3b5d92.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "c2",
+      "title": "PARQUE PROVINCIAL EL COCHUNA",
+      "extra": "Senderismo",
+      "description": "Desde Concepción podremos tomar rumbo directo al Parque Provincial Cochuna a través de la RP365.\nEn nuestro trayecto conoceremos las localidades de Illico y Alpachiri, este camino se bifurcará con rumbo norte hacia el Parque Nacional ACONQUIJA y con rumbo sur al Parque Provincial El Cochuna.\n\nAvistaje de flora y fauna, excursiones de pesca, cabalgatas, trekking y recorridos en 4x4 son algunas de las opciones que nos permiten conocer el Parque Provincial Cochuna.",
+      "link": "",
+      "image": "/uploads/1793888076901-459834.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795614287237-4f4efc.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795614313568-4e0d44.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "c3",
+      "title": "RUINAS \"LA CIUDACITA\"",
+      "extra": "Naturaleza · Trekking",
+      "description": "Dentro del Parque Nacional Los Alisos podremos conocer las Ruinas \"La Ciudacita\", un sitio arqueológico de importancia que nos cuenta sobre la instalación incaica en la provincia de Tucumán y reconocido por la UNESCO como Patrimonio Cultural de la Humanidad al Qhapaq Ñan o Camino Inca que une 6 países de Sudamérica.\n\nSe trata de construcciones posteriores al año 1480 en la cual el concepto de ciudad estaba bien definido: un campo ceremonial, una plaza en torno a la cual se diagragaron diferentes viviendas con formas rectangulares o circulares según su destino, distintas alturas y jerarquías.",
+      "link": "",
+      "image": "/uploads/1793888132477-450e82.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795787390790-3d4e92.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "36b21d579e",
+      "title": "MUSEO AUTOMOVILISTICO NASIF ESTEFANO",
+      "extra": "Lunes a Viernes de 8:00 a 13:00 y 17:00 a 20:00 hs | Entrada libre y gratuita",
+      "description": "Inaugurado en 2006 en la ciudad natal del célebre piloto, el Museo Municipal Nasif Estéfano es un espacio dedicado a preservar y rendir tributo al legado del \"Califa de Concepción\". El edificio alberga una valiosa colección de objetos personales, trofeos, cascos, indumentaria de época, fotografías históricas y recortes de prensa que repasan sus hazañas deportivas en la Fórmula 1, el Turismo Carretera y la Mecánica Argentina F1. Entre sus principales atracciones se encuentran vehículos emblemáticos restaurados de su carrera y el histórico Ford Falcon de TC con el que conquistó el campeonato de 1973. El museo constituye uno de los puntos culturales y turísticos más emblemáticos de la Perla del Sur, atrayendo a fanáticos del automovilismo de todo el país.",
+      "link": "",
+      "image": "/uploads/1793888282072-646240.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795612687484-e8ed81.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "b3ce0a1f90",
+      "title": "ILGESIA CATEDRAL INMACULADA CONCEPCION",
+      "extra": "Abierto todos los días | Visitas guiadas y misas diarias | Entrada libre",
+      "description": "Ubicada frente a la Plaza General Bartolomé Mitre, la Iglesia Catedral es el principal templo religioso y uno de los monumentos arquitectónicos más emblemáticos del sur tucumano. Su historia comenzó a mediados del siglo XIX con la construcción de una modesta capilla consagrada a la Inmaculada Concepción, la cual dio nombre a la localidad. Con el crecimiento de la villa y el posterior reconocimiento de la ciudad como sede episcopal en 1963, el templo fue elevado a la categoría de Catedral de la Diócesis de Santísima Concepción. El edificio destaca por su imponente fachada de estilo neoclásico, sus amplias naves interiores y las obras de arte sacro que custodian a la patrona espiritual de la ciudad. Es el epicentro de las celebraciones patronales cada 8 de diciembre, reuniendo a miles de fieles y visitantes de toda la provincia.",
+      "link": "",
+      "image": "/uploads/1793888400884-b09f80.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795612802895-81afe0.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "b1592186dd",
+      "title": "BIBLIOTECA POPULAR NICOLAS AVELLANEDA",
+      "extra": "Lunes a Viernes de 8:00 a 12:00 y 16:00 a 20:00 hs | Entrada libre",
+      "description": "Fundada a principios del siglo XX, la Biblioteca Popular Nicolás Avellaneda es una de las instituciones culturales más antiguas y valiosas de la ciudad de Concepción. Nació con el propósito de fomentar la lectura, la educación y el acceso a la cultura para toda la comunidad del sur tucumano. En su emblemática sede conserva un rico patrimonio bibliográfico que incluye miles de volúmenes, colecciones históricas, documentos de la época de la consolidación municipal y material de consulta académica. Además de su función como sala de lectura e investigación, la biblioteca funciona como un dinámico centro cultural donde se realizan presentaciones de libros, talleres, conferencias y exposiciones artísticas, consolidándose como un pilar fundamental de la memoria y la identidad de la ciudad.",
+      "link": "",
+      "image": "/uploads/1793888531160-2ffc70.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795612967374-a20e00.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "0bcb954d09",
+      "title": "FUENTE DE AGUA DE LA PLAZA GENERAL BARTOLOMÉ MITRE",
+      "extra": "Espectáculos de agua y luces por la noche",
+      "description": "Situada en el corazón de la Plaza General Bartolomé Mitre —el principal espacio verde e histórico de la ciudad—, la fuente de agua ornamenta y revitaliza el paseo público de la \"Perla del Sur\". Diseñada como un punto de encuentro y esparcimiento para las familias concepcionenses y los visitantes, la fuente cuenta con un sistema de iluminación ornamental y chorros de agua dinámicos que se lucen especialmente al caer la tarde y durante las noches, creando un entorno visual atractivo y fresco frente a la Iglesia Catedral y los edificios cívicos históricos que rodean la plaza.",
+      "link": "",
+      "image": "/uploads/1793888771609-61573c.jpg",
+      "gallery": [],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "a17dee0e18",
+      "title": "LAS BANDERITAS - CUESTA DEL CLAVILLO",
+      "extra": "Acceso libre y gratuito sobre Ruta Nacional 65",
+      "description": "Ubicado en el imponente trayecto de la Cuesta del Clavillo, el paraje conocido como \"La Banderita - Cuesta del Clavillo\" es un icónico punto panorámico y de descanso en la ruta que conecta Concepción con los Valles Calchaquíes. Este tradicional sitio de montaña se destaca por sus impresionantes vistas panorámicas de las yungas y los profundos valles, siendo una parada obligada para viajeros, excursionistas y turistas que buscan disfrutar del paisaje, aire puro y la naturaleza característica del sur tucumano.",
+      "link": "",
+      "image": "/uploads/1793890312013-4121f0.png",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1793890325250-78ad1b.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1793890334450-5e2c09.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1793890346767-0644be.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "b92cc7f7b0",
+      "title": "FERIA DE ARTESANOS Y EMPRENDEDORES ARTESANALES — PLAZA HAIMES",
+      "extra": "Cultura · Artesanías y emprendedores · Domingos (tarde/noche, según temporada)",
+      "description": "Se desarrolla los domingos en la histórica Plaza Haimes de Concepción, un tradicional espacio de encuentro comunitario y paseo familiar en la ciudad. Reúne a artesanos y emprendedores locales que exponen y comercializan creaciones hechas a mano, productos regionales y propuestas culturales al aire libre.",
+      "link": "",
+      "image": "/uploads/1795609763346-f07657.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795609916410-a8fe48.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795609943451-be8555.png",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795609968671-12a8e3.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "87670ca650",
+      "title": "PALACIO MUNICIPAL — MUNICIPALIDAD DE CONCEPCIÓN",
+      "extra": "Patrimonio · Centro Cívico · 9 de Julio 112 · Lun a Vie 8:00 a 13:00 (atención general hasta 16:00) ·",
+      "description": "Ubicado en el centro cívico de la ciudad de Concepción, frente a la plaza principal, el edificio de la Municipalidad forma parte del patrimonio institucional y arquitectónico del sur tucumano, reflejando la solemnidad y consolidación administrativa de la primera mitad del siglo XX. Constituye la sede del gobierno municipal y un punto de referencia histórico y urbano en el recorrido por el casco céntrico de la ciudad.",
+      "link": "https://www.concepcion.gob.ar/",
+      "image": "/uploads/1795614147331-0906fc.jpg",
+      "gallery": [],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "5583206b1c",
+      "title": "TERMINAL DE ÓMNIBUS DE CONCEPCIÓN",
+      "extra": "Transporte · Estación de Transferencia · Av. Nasif Estéfano y RN 65 · Abierto las 24 hs (boleterías según empresa)",
+      "description": "Ubicada entre la Avenida Nasif Estéfano y la Ruta Nacional 65, en la ciudad de Concepción, la Estación de Transferencia de Pasajeros concentra el movimiento de ómnibus interurbanos y de media y larga distancia del sur tucumano. Con una estructura moderna y de fácil acceso vial, funciona como nodo clave de conexión para vecinos y visitantes que llegan a la ciudad o viajan hacia otras localidades de Tucumán y distintas provincias del país.",
+      "link": "",
+      "image": "/uploads/1795786759041-8be3a3.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795786774006-6a153a.png",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795786944535-1166cf.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "54eb23734f",
+      "title": "PASEO SEMIPEATONAL CALLE SAN MARTÍN",
+      "extra": "Paseo Urbano · Comercial · Tramo entre Cristóbal Colón y Alberdi",
+      "description": "Ubicado en el microcentro de Concepción, entre las calles Cristóbal Colón y Alberdi, este paseo semipeatonal revaloriza uno de los corredores comerciales y urbanos más transitados de la ciudad. Cuenta con veredas ensanchadas, adoquinado, iluminación renovada, arbolado y sectores pensados para el paseo peatonal y la actividad comercial local.",
+      "link": "",
+      "image": "/uploads/1795787245853-ccb17c.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795787251257-2fb7c9.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "7092734689",
+      "title": "EX ARROCERA HERMANOS HAIMES",
+      "extra": "Patrimonio · Arquitectura Histórica · Gral. Heredia 379 · Visita exterior",
+      "description": "Construido a principios del siglo XX sobre calle General Heredia, a pocos metros del sector ferroviario de Concepción, el edificio funcionó como molino y depósito arrocero vinculado a los hermanos Pablo y José Haimes, y también albergó actividades educativas como la escuela de artes y oficios. Conserva rasgos históricos y arquitectónicos de época que lo convierten en un testimonio del pasado productivo y urbano de la ciudad.",
+      "link": "",
+      "image": "/uploads/1795788146666-828085.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795788150780-985c16.png",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795788163834-a645dc.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "9dec7af1eb",
+      "title": "PLAZA HAIMES",
+      "extra": "Espacio Público · Paseo Urbano · Concepción, Tucumán",
+      "description": "Ubicada en la ciudad de Concepción, Plaza Haimes es uno de los espacios verdes y de encuentro comunitario más representativos del entorno urbano local. Con amplios sectores de circulación, arbolado, bancos y áreas de esparcimiento, funciona como punto de reunión para vecinos y visitantes, además de albergar actividades recreativas y ferias periódicas.",
+      "link": "",
+      "image": "/uploads/1795788578097-605e83.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795788585879-0f7f10.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795788592366-6be4eb.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795788602654-d1d7ef.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795788610694-f8b0c7.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "616d1967f7",
+      "title": "ANTIGUA ESTACIÓN DE TRENES — ESTACIÓN CONCEPCIÓN",
+      "extra": "Patrimonio · Historia Ferroviaria · Concepción, Tucumán · Sin servicio ferroviario activo",
+      "description": "Inaugurada en 1889, la Estación Concepción formó parte de la traza ferroviaria del sur tucumano —conocida como \"El Provincial\" e integrada posteriormente al ramal CC12 del Ferrocarril General Belgrano y al ramal hacia Medinas—. Durante décadas acompañó el transporte de pasajeros y la actividad económica y productiva de la región, constituyendo un testimonio histórico del desarrollo ferroviario de la ciudad.",
+      "link": "",
+      "image": "/uploads/1795789985992-bdd8ff.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795789996167-259672.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795790004431-413cc3.png",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795790014881-6f6125.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "4bc25109c7",
+      "title": "FERIA FRANCA MUNICIPAL DE CONCEPCIÓN",
+      "extra": "Abastecimiento · Tradición Local · Gral. Heredia 111–199 · Miércoles y sábados (mañana)",
+      "description": "Con una larga trayectoria vinculada al comercio y la vida cotidiana de Concepción, la Feria Franca Municipal funciona sobre calle General Heredia y convoca a vecinos de la ciudad y la región en sus jornadas habituales de miércoles y sábados por la mañana. En sus puestos se ofrecen frutas y verduras frescas, productos regionales, especias, carnes y elaboraciones locales, consolidándose como un espacio tradicional de abastecimiento directo y encuentro comunitario.",
+      "link": "",
+      "image": "/uploads/1795790160958-4b81cb.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795790170095-8c98ee.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795790187159-68b69e.png",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795790192300-a50c63.png",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795790207535-86815c.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    }
+  ],
+  "parquesBanners": [
+    {
+      "id": "2bf9d53588",
+      "title": "Bienvenida Parque Nacional Aconquija",
+      "duration": "10",
+      "youtube": "",
+      "description": "",
+      "image": "",
+      "video": "/uploads/1795608911494-b9e0c9.mp4",
+      "gallery": [],
+      "publishFrom": "",
+      "publishUntil": ""
+    }
+  ],
+  "parquesAvisos": [
+    {
+      "id": "pn1",
+      "title": "La Intendencia del Parque Nacional Aconquija refuerza la atención a visitantes en Concepción",
+      "date": "2026-11-20",
+      "description": "Desde la sede ubicada en calle Raúl Alfonsín 1400 en la ciudad de Concepción, la Intendencia del Parque Nacional Aconquija brinda información técnica, asesoramiento para senderistas, control de registros y recomendaciones de conservación ambiental para toda la comunidad y turistas de la región.",
+      "image": "/uploads/1795706607758-569a5e.jpg",
+      "video": "",
+      "gallery": [],
+      "link": "https://www.argentina.gob.ar/parquesnacionales/region-noroeste/parque-nacional-aconquija",
+      "tag": "Novedad",
+      "youtube": "",
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "pa1",
+      "title": "Estado de caminos y accesos a portales",
+      "tag": "Estado de caminos",
+      "date": "2026-11-20",
+      "description": "El camino hacia los portales de ingreso presenta sectores de ripio y barro en zonas altas del cerro. Se recomienda circular con precaución y consultar con la intendencia o el cuerpo de guardaparques antes de iniciar viaje sobre qué senderos están habilitados y qué tipo de vehículo se necesita (especialmente tracción 4x4 ante temporales o lluvias recientes).",
+      "image": "/uploads/1795706801870-a04589.jpg",
+      "video": "",
+      "gallery": [],
+      "link": "https://www.argentina.gob.ar/parquesnacionales/region-noroeste/parque-nacional-aconquija",
+      "youtube": "",
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "pa2",
+      "title": "Estado de los ríos y vados en el cerro",
+      "tag": "Estado de ríos",
+      "date": "2026-11-20",
+      "description": "Ríos de montaña con caudal variable según precipitaciones en cuenca alta. Se solicita a excursionistas y visitantes no acampar en las márgenes de ríos ni intentar cruces ante turbidez o aumento repentino de caudal. Consultar previamente a la intendencia ante alertas meteorológicas.",
+      "image": "/uploads/1795707041584-69b7c5.jpg",
+      "video": "",
+      "gallery": [],
+      "link": "",
+      "youtube": "",
+      "publishFrom": "",
+      "publishUntil": ""
+    },
+    {
+      "id": "92c1c35648",
+      "title": "Corte preventivo y despeje en Ruta Provincial 65 a la altura de Samay Cochuna",
+      "tag": "Estado de caminos",
+      "date": "2026-11-26",
+      "description": "[CONTENIDO DE PRUEBA / SIMULACIÓN] Se informa un corte total preventivo sobre la Ruta Provincial 65, a la altura de Samay Cochuna, debido a tareas de despeje de sedimentos y acumulación de barro sobre la calzada tras las recientes lluvias, junto a un río crecido en el sector. Equipos viales y maquinaria pesada trabajan en el lugar para normalizar la circulación. Se recomienda a los conductores evitar la zona, circular con extrema precaución y consultar los canales oficiales antes de emprender viaje.",
+      "youtube": "",
+      "image": "/uploads/1795706498644-5070b9.png",
+      "video": "",
+      "gallery": [],
+      "link": "",
+      "publishFrom": "",
+      "publishUntil": ""
+    }
+  ],
+  "parquesNoticias": [],
+  "historia": [
+    {
+      "id": "e32f098384",
+      "title": "Historia de la ciudad de Concepción",
+      "description": "La ciudad de Concepción, conocida como la «Perla del Sur», es el centro administrativo, comercial y cultural más importante del sur de la provincia de Tucumán. Su desarrollo histórico está íntimamente ligado al crecimiento agrícola, la llegada del ferrocarril y la consolidación de la industria azucarera en la región. Antes de la llegada de los españoles, las tierras del actual departamento Chicligasta estaban habitadas por pueblos originarios, principalmente de la cultura calchaquí y de la etnia tonocoté. Durante el periodo colonial, la zona comenzó a poblarse de estancias dedicadas a la ganadería y al cultivo de subsistencia, y a mediados del siglo XIX la villa comenzó a organizarse espontáneamente en torno a una pequeña capilla consagrada a la Inmaculada Concepción, dando origen a su nombre. El hito formal de su organización institucional ocurrió el 22 de mayo de 1900, cuando fue reconocida oficialmente como municipio. A finales del siglo XIX y comienzos del siglo XX, la llegada del Ferrocarril Central Córdoba y el auge del ingenio azucarero La Corona transformaron radicalmente la economía local, atrayendo mano de obra e impulsando el comercio con la llegada de inmigrantes. Durante el siglo XX, Concepción experimentó una gran expansión urbana, convirtiéndose en sede episcopal en 1963 con la creación de su Diócesis y albergando los Tribunales del Poder Judicial, lo que descentralizó la administración pública y la afianzó como un polo de servicios. Hoy en día, Concepción destaca por su intensa actividad mercantil, su producción agroindustrial, su oferta educativa y cultural, y por preservar un valioso legado histórico que la consolida como la ciudad de referencia en el sur tucumano.",
+      "image": "/uploads/1793886644827-e65a27.jpg",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/uploads/1795787807095-0dac2d.jpg",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "url": "/uploads/1795787840583-382ff4.jpg",
+          "text": ""
+        }
+      ],
+      "publishFrom": "",
+      "publishUntil": ""
+    }
+  ]
+}

@@ -1,0 +1,2344 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel Administrativo · Turismo Concepción</title>
+  <link rel="icon" href="/img/turismo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g: #C8890A;
+      --m: #E9A317;
+      --y: #E9A317;
+      --o: #E9A317;
+      --bg: #F3F4F8;
+      --ink: #141418;
+      --mu: #525262
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    body {
+      font: 14px/1.5 Inter, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--ink)
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit
+    }
+
+    .lbox {
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      width: min(400px, 100%);
+      box-shadow: none;
+      text-align: left
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      font-size: .85rem;
+      margin: 12px 0 4px
+    }
+
+    .pw-wrap {
+      position: relative
+    }
+
+    .pw-wrap input {
+      padding-right: 46px
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, .85);
+      border: 0;
+      border-radius: 7px;
+      color: var(--mu);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 5px 7px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 30px
+    }
+
+    .pw-toggle:hover {
+      background: #EAEAEF;
+      color: var(--ink)
+    }
+
+    .pw-toggle svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cfd9d2;
+      border-radius: 10px;
+      background: #fff
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid var(--o);
+      border-color: var(--o)
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical
+    }
+
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 46px;
+      height: 26px
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #DCDCE4;
+      border-radius: 999px;
+      transition: .2s
+    }
+
+    .switch-slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      top: 4px;
+      border-radius: 50%;
+      background: #fff;
+      transition: .2s
+    }
+
+    .switch input:checked+.switch-slider {
+      background: var(--y)
+    }
+
+    .switch input:checked+.switch-slider:before {
+      transform: translateX(20px)
+    }
+
+    .btn {
+      background: var(--m);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .btn:hover {
+      background: var(--g)
+    }
+
+    .btn.y {
+      background: var(--y);
+      color: #fff
+    }
+
+    .btn.r {
+      background: #c0392b
+    }
+
+    .btn.g {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid rgba(0,0,0,.08)
+    }
+
+    .btn.sm {
+      padding: 6px 12px;
+      font-size: .85rem
+    }
+
+    .btn:disabled {
+      opacity: .5
+    }
+
+    .err {
+      color: #c0392b;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 1.3em
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh
+    }
+
+    aside {
+      background: #fff;
+      color: var(--ink);
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto
+    }
+
+    aside .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-weight: 700
+    }
+
+    aside .logo img {
+      width: 42px;
+      border-radius: 50%
+    }
+
+    aside .nav-group {
+      margin-bottom: 8px
+    }
+
+    .nav-group .subnav {
+      display: grid;
+      gap: 4px;
+      margin-top: 4px;
+      padding-left: 10px
+    }
+
+    aside button.t {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: var(--mu);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 2px
+    }
+
+    aside button.t:hover {
+      background: #F5F5FA
+    }
+
+    aside button.t.on {
+      background: #FFF4D6;
+      color: #C8881A;
+      font-weight: 700
+    }
+
+    aside button.t.sub {
+      padding: 8px 10px;
+      font-size: .85rem;
+      background: transparent;
+      color: var(--mu)
+    }
+
+    aside button.t.sub.on {
+      background: #FFF4D6;
+      color: #C8881A
+    }
+
+    aside hr {
+      border: 0;
+      border-top: 1px solid rgba(0,0,0,.08);
+      margin: 12px 0
+    }
+
+    main {
+      padding: 28px;
+      max-width: 1000px
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap
+    }
+
+    h2 {
+      font-size: 1.6rem
+    }
+
+    .hint {
+      color: var(--mu);
+      margin-bottom: 20px
+    }
+
+    .item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px #0001
+    }
+
+    .th {
+      width: 84px;
+      height: 64px;
+      border-radius: 10px;
+      background: var(--m);
+      overflow: hidden;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: .7rem
+    }
+
+    .th img,
+    .th video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .item .tx {
+      flex: 1;
+      min-width: 0
+    }
+
+    .item b {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .item small {
+      color: var(--mu)
+    }
+
+    .acts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px #0001;
+      margin-bottom: 16px
+    }
+
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: #000a;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50
+    }
+
+    .ov[hidden] {
+      display: none
+    }
+
+    .mod {
+      background: #fff;
+      border-radius: 18px;
+      width: min(940px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      padding: 24px
+    }
+
+    .form-builder-wrap {
+      margin-top: 10px;
+      display: grid;
+      gap: 12px
+    }
+
+    .fb-q-card {
+      background: #F5F5FA;
+      border: 1.5px solid rgba(0,0,0,.08);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+      display: grid;
+      gap: 10px;
+      box-shadow: 0 2px 6px #0000000a
+    }
+
+    .fb-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .fb-q-num {
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--m);
+      text-transform: uppercase;
+      letter-spacing: .05em
+    }
+
+    .fb-q-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 10px
+    }
+
+    .fb-opts-box {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+      margin-top: 4px
+    }
+
+    .fb-opt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .fb-opt-row input {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: .9rem
+    }
+
+    .fb-q-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(0,0,0,.08);
+      padding-top: 10px;
+      margin-top: 4px
+    }
+
+    .fb-req-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .88rem;
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .fl {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .drop-zone {
+      border: 2px dashed #DCDCE4;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #F5F5FA;
+      transition: border-color .18s, background .18s, box-shadow .18s
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--o);
+      background: #FFF8E8;
+      box-shadow: 0 0 0 3px rgba(232, 160, 32, .16)
+    }
+
+    .drop-hint {
+      font-size: .78rem;
+      color: var(--mu);
+      width: 100%;
+      margin-top: 2px
+    }
+
+    .fl input[type=file] {
+      padding: 7px
+    }
+
+    .prev {
+      margin-top: 8px
+    }
+
+    .prev img,
+    .prev video {
+      max-height: 130px;
+      border-radius: 10px
+    }
+
+    .gallery-editor {
+      display: grid;
+      gap: 10px
+    }
+
+    .gallery-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1.2fr) minmax(220px, 1.8fr) auto;
+      gap: 8px;
+      align-items: end;
+      margin-top: 10px
+    }
+
+    .gallery-row>div {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-width: 0
+    }
+
+    .gallery-row .btn.g.sm {
+      align-self: flex-end
+    }
+
+    .gallery-row select,
+    .gallery-row input[type=file],
+    .gallery-row input[type=hidden],
+    .gallery-row textarea {
+      width: 100%
+    }
+
+    .gallery-row .prev {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start
+    }
+
+    .gallery-row .prev img,
+    .gallery-row .prev video {
+      max-width: 100%;
+      max-height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block
+    }
+
+    .gallery-row .file-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .gallery-row .text-wrap textarea {
+      min-height: 110px;
+      resize: vertical
+    }
+
+    .bar {
+      height: 6px;
+      background: #EAEAEF;
+      border-radius: 9px;
+      margin-top: 6px;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--o);
+      transition: width .2s
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 99px;
+      z-index: 99;
+      opacity: 0;
+      transition: .3s;
+      pointer-events: none
+    }
+
+    .toast.on {
+      opacity: 1
+    }
+
+    .mtop {
+      display: none
+    }
+
+    @media(max-width:800px) {
+      .app {
+        grid-template-columns: 1fr
+      }
+
+      aside {
+        position: static;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px
+      }
+
+      aside .logo {
+        width: 100%
+      }
+
+      aside button.t {
+        width: auto
+      }
+
+      aside hr {
+        display: none
+      }
+    }
+
+    .wz-header {
+      margin-bottom: 14px
+    }
+
+    .wz-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.3rem
+    }
+
+    .wz-subtitle {
+      color: var(--mu);
+      font-size: .9rem;
+      margin: 0
+    }
+
+    .wz-steps-bar {
+      display: flex;
+      gap: 0;
+      margin: 14px 0 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F5F5FA
+    }
+
+    .wz-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      gap: 4px;
+      font-size: .72rem;
+      color: var(--mu);
+      border-right: 1px solid rgba(0,0,0,.08);
+      transition: background .2s
+    }
+
+    .wz-step:last-child {
+      border-right: none
+    }
+
+    .wz-step-active {
+      background: var(--m);
+      color: #fff
+    }
+
+    .wz-step-done {
+      background: #FFF4D6;
+      color: #C8881A
+    }
+
+    .wz-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .25);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: .8rem
+    }
+
+    .wz-step-active .wz-step-num {
+      background: rgba(255, 255, 255, .3)
+    }
+
+    .wz-step-done .wz-step-num {
+      background: var(--y);
+      color: #fff
+    }
+
+    .wz-step-label {
+      text-align: center;
+      line-height: 1.2;
+      font-weight: 500
+    }
+
+    .wz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0,0,0,.08)
+    }
+
+    .badge-expired {
+      display: inline-block;
+      background: #c0392b;
+      color: #fff;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-left: 6px;
+      vertical-align: middle
+    }
+
+    .badge-scheduled {
+      display: inline-block;
+      background: #e67e22;
+      color: #fff;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-left: 6px;
+      vertical-align: middle
+    }
+
+    .item-expired .th {
+      opacity: .65
+    }
+  </style>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isVid=u=>/\.(mp4|webm|mov)$/i.test(u||'')&&!/\.gif$/i.test(u||'');
+const ytRegex = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))([\w-]{11})/i;
+const getYouTubeId = u => {
+  const m = String(u || '').trim().match(ytRegex);
+  if (m) return m[1];
+  if (/^[\w-]{11}$/.test(String(u || '').trim())) return String(u || '').trim();
+  return null;
+};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+const EYE_ON = `<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const EYE_OFF = `<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+const wirePasswordToggles = rootEl => {
+  rootEl.querySelectorAll('.pw-toggle').forEach(btn => {
+    const wrap = btn.closest('.pw-wrap');
+    const input = wrap?.querySelector('input');
+    if (!input) return;
+    btn.innerHTML = EYE_ON;
+    btn.onclick = () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.innerHTML = show ? EYE_OFF : EYE_ON;
+      btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    };
+  });
+};
+const api=async(u,m='GET',b)=>{const r=await fetch(u,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error'),{status:r.status});return j};
+// Campos por sección: [clave, etiqueta, tipo]
+const T=[['title','Título','text'],['tag','Etiqueta / categoría','text'],['date','Fecha','date'],['place','Lugar','text'],['extra','Dato extra (horario, teléfono, precio)','text'],['description','Descripción','area'],['link','Enlace (opcional)','text'],['image','Imagen','img'],['video','Video (bucle)','vid'],['gallery','Galería','gallery']];
+const pick=(...k)=>T.filter(f=>k.includes(f[0]));
+const PUBLICATION_FIELDS=[['publishFrom','Mostrar en la web desde (opcional)','date'],['publishUntil','Mostrar hasta esta fecha inclusive (opcional)','date']];
+const SEC={
+ banners:{n:'Banners de portada',h:'Videos o imágenes que rotan en la portada. Podés ingresar un link de YouTube o subir un archivo de video (se reproduce en bucle).',f:[['title','Título interno','text'],['duration','⏱️ Tiempo de permanencia en pantalla (segundos)','duration'],['youtube','Video de YouTube (link opcional)','text'],['video','Video local (MP4/WEBM)','vid'],['image','Imagen (portada o respaldo)','img'],['gallery','Galería adicional (opcional)','gallery']]},
+ atractivos:{n:'Qué hacer',h:'Atractivos: Samay Cochuna, Parque Nacional Los Alisos, Museo Nasif Estéfano, etc.',f:pick('title','tag','place','description','link','image','video','gallery')},
+ eventos:{n:'Eventos',h:'El carrusel avanza automáticamente cada 10 segundos. Para que el video se reproduzca completo antes del cambio, usá un clip de hasta 10 segundos. Al hacer clic en el banner, se abre el panel informativo para ver el video completo y el resto de los datos.',f:[
+  ['title','Título','text'],
+  ['date','Fecha','date'],
+  ['place','Lugar','text'],
+  ['extra','Dato extra (horario, teléfono, precio)','text'],
+  ['description','Descripción','area'],
+  ['formId','Vincular formulario de inscripción (opcional)','formSelect'],
+  ['link','Enlace externo adicional (opcional)','text'],
+  ['image','Imagen','img'],
+  ['video','Video (bucle)','vid'],
+  ['gallery','Galería','gallery']
+ ]},
+ noticias:{n:'Novedades',h:'Publicaciones de noticias y avisos. Aquí se crea la novedad como contenido editorial.',f:[['title','Título','text'],['date','Fecha','date'],['description','Descripción','area'],['image','Imagen o video principal','img'],['video','Video (en vez de imagen)','vid'],['gallery','Galería adicional (opcional)','gallery'],['promoBanner','Mostrar como promoción en portada','bool']]},
+ formularios:{n:'Formularios',h:'Creá inscripciones, cuestionarios o encuestas con diseño estilo Google Forms o incrustando un enlace externo.',f:[
+  ['title','Título del formulario','text'],
+  ['description','Descripción o instrucciones del formulario','area'],
+  ['googleFormUrl','Opcional: Pegar enlace de Google Forms (si ya tenés uno creado)','text'],
+  ['formConfig','Constructor de preguntas','formBuilder'],
+  ['image','Imagen principal de portada (opcional)','img'],
+  ['video','Video principal (opcional)','vid'],
+  ['gallery','Galería adicional (opcional)','gallery'],
+  ['promoBanner','Mostrar como promoción en portada','bool'],
+  ['startDate','Disponible desde (opcional)','date'],
+  ['endDate','Disponible hasta (opcional)','date'],
+  ['maxParticipants','Cupo máximo de inscriptos (opcional)','text'],
+  ['closedText','Mensaje cuando esté cerrado','text']
+ ]},
+ info:{n:'Información relevante',h:'En "Etiqueta" poné un emoji (ℹ️ 🧭 🚑 🌿).',f:pick('title','tag','description','link','image','gallery')},
+ visitas:{n:'Visitas guiadas',h:'Completá el formulario paso a paso con el asistente guiado.',f:[
+    ['title','Título de la visita','text'],
+    ['place','Punto de encuentro / Salida general','text'],
+    ['extra','Dato extra (horario, frecuencia, cupo o dificultad)','text'],
+    ['tourDate','📅 Fecha del recorrido (opcional)','date'],
+    ['startTime','🕐 Hora de inicio sugerida (ej: 09:00)','time'],
+    ['endTime','🕔 Hora estimada de finalización (ej: 12:00)','time'],
+    ['description','Descripción del recorrido','area'],
+    ['startPoint','🚩 Punto de inicio (Lugar de partida)','text'],
+    ['poiPoints','📍 Puntos de interés en el recorrido (Atractivos o hitos intermedios)','poiBuilder'],
+    ['endPoint','🏁 Punto de fin (Lugar de llegada / Cierre)','text'],
+    ['mapUrl','Enlace directo de Google Maps / My Maps (opcional: ruta personalizada)','routeMapUrl'],
+    ['link','Enlace externo o de reserva (opcional)','text'],
+    ['image','Imagen principal','img'],
+    ['video','Video (bucle opcional)','vid'],
+    ['gallery','Galería adicional (opcional)','gallery']
+  ]},
+  alojamientos:{n:'Alojamientos',h:'Hoteles, cabañas, hospedajes y campings.',f:pick('title','tag','place','extra','description','link','image','gallery')},
+ gastronomia:{n:'Gastronomía',h:'Restaurantes, dulces regionales, cafés y puntos gastronómicos.',f:pick('title','tag','place','extra','description','link','image','gallery')},
+ corredores:{n:'Corredores turísticos',h:'Rutas temáticas.',f:pick('title','extra','description','link','image','gallery')},
+ parquesBanners:{n:'P.N. Aconquija · Banners carrusel',h:'Banners que rotan en la portada de la sección Parque Nacional Aconquija. Podés ingresar un link de YouTube o subir un video o imagen local.',f:[['title','Título interno o leyenda','text'],['duration','⏱️ Tiempo de permanencia en pantalla (segundos)','duration'],['youtube','Video de YouTube (link opcional)','text'],['description','Descripción o texto adicional','area'],['image','Imagen','img'],['video','Video (bucle)','vid'],['gallery','Galería adicional (opcional)','gallery']]},
+ parquesAvisos:{n:'P.N. Aconquija · Información y novedades',h:'Publicá en un solo lugar comunicados oficiales, novedades del parque, estado de caminos, ríos, senderos y avisos de la Intendencia.',f:[['title','Título de la publicación','text'],['tag','Categoría / Tipo (ej: Novedad, Comunicado, Estado de ríos, Estado de caminos, Alerta, Habilitado)','text'],['date','Fecha de publicación / actualización','date'],['description','Contenido / detalle / recomendaciones','area'],['youtube','Video de YouTube (link opcional)','text'],['image','Imagen principal o mapa','img'],['video','Video (opcional)','vid'],['gallery','Galería adicional','gallery'],['link','Enlace de consulta (opcional)','text']]},
+ parquesNoticias:{n:'P.N. Aconquija · Noticias (unificado)',h:'Sección unificada en "Información y novedades".',f:[['title','Título','text'],['date','Fecha','date'],['description','Contenido','area'],['youtube','Video de YouTube','text'],['image','Imagen','img'],['video','Video','vid'],['gallery','Galería','gallery'],['link','Enlace','text']]},
+ historia:{n:'Historia de la ciudad',h:'Fotos, hitos y recuerdos históricos de Concepción.',f:pick('title','description','image','gallery')}
+};
+const SET=[['heroTitle','Título de portada','text'],['heroSubtitle','Subtítulo de portada','text'],['heroBtnText','Texto del botón de portada','text'],
+['bgTitle','Título de la franja de video','text'],['bgText','Texto de la franja de video','text'],
+['aboutTitle','Título "Quiénes somos"','text'],['aboutText','Texto "Quiénes somos" (separá párrafos con una línea en blanco)','area'],['aboutImage','Imagen "Quiénes somos"','img'],
+['directorName','Nombre del director','text'],['directorTitle','Cargo del director','text'],['directorBio','Presentación del director','area'],['directorImage','Foto del director','img'],['directorGallery','Galería del director (cada imagen con su texto)','gallery'],
+['address','Dirección','text'],['phone','Teléfono','text'],['email','Email','text'],['whatsapp','WhatsApp (con código de área)','text'],['hours','Horarios de atención','text'],
+['instagram','Instagram (URL)','text'],['facebook','Facebook (URL)','text'],['web','Sitio web (URL)','text'],['mapUrl','Mapa: URL "Insertar un mapa" de Google Maps (https://www.google.com/maps/embed...)','text'],
+['liveCamActive','Mostrar botón "En vivo" en el sitio web','bool'],['liveCamTitle','Título de la cámara en vivo','text'],['liveCamUrl','Enlace de la transmisión (YouTube Live, enlace stream o iframe)','text'],['liveCamDesc','Descripción o ubicación de la cámara','text']];
+const SET_GROUPS=[
+ {title:'Cámara en vivo (Streaming)', keys:['liveCamActive','liveCamTitle','liveCamUrl','liveCamDesc']},
+ {title:'Portada', keys:['heroTitle','heroSubtitle','heroBtnText','bgTitle','bgText']},
+ {title:'Quiénes somos', keys:['aboutTitle','aboutText','aboutImage']},
+ {title:'Director', keys:['directorName','directorTitle','directorBio','directorImage','directorGallery']},
+ {title:'Contacto y mapa', keys:['address','phone','email','whatsapp','hours','instagram','facebook','web','mapUrl']}
+];
+const PARQUES_SET=[
+ ['pnKicker','Texto superior (kicker)','text'],
+ ['pnTitle','Título principal','text'],
+ ['pnSubtitle','Subtítulo','text'],
+ ['pnAboutTitle','Título "Acerca de"','text'],
+ ['pnAboutLead','Primer párrafo destacado','area'],
+ ['pnAboutText','Segundo párrafo (Intendencia)','area'],
+ ['pnPillar1Title','Tarjeta 1 · Título','text'],
+ ['pnPillar1Text','Tarjeta 1 · Descripción','area'],
+ ['pnPillar2Title','Tarjeta 2 · Título','text'],
+ ['pnPillar2Text','Tarjeta 2 · Descripción','area'],
+ ['pnPillar3Title','Tarjeta 3 · Título','text'],
+ ['pnPillar3Text','Tarjeta 3 · Descripción','area'],
+ ['pnAddress','Dirección','area'],
+ ['pnPhone','Teléfono','text'],
+ ['pnEmail','Email','text'],
+ ['pnHours','Horario de atención','text'],
+ ['pnInstagram','Instagram (enlace o usuario)','text'],
+ ['pnWebsiteLabel','Sitio oficial · Texto del enlace','text'],
+ ['pnWebsiteUrl','Sitio oficial · URL','text'],
+ ['pnArea','Superficie y ecorregiones','text']
+];
+const PARQUES_SET_GROUPS=[
+ {title:'Encabezado de portada', keys:['pnKicker','pnTitle','pnSubtitle']},
+ {title:'Sección "Acerca de"', keys:['pnAboutTitle','pnAboutLead','pnAboutText']},
+ {title:'Tarjetas de pilares (Conservación, Intendencia, Uso Público)', keys:['pnPillar1Title','pnPillar1Text','pnPillar2Title','pnPillar2Text','pnPillar3Title','pnPillar3Text']},
+ {title:'Tarjetas de información institucional y contacto', keys:['pnAddress','pnPhone','pnEmail','pnHours','pnInstagram','pnWebsiteLabel','pnWebsiteUrl','pnArea']}
+];
+let D,cur='banners',formCounts={};
+const root=$('#root');
+async function boot(){let me={ok:false};try{me=await api('/api/me')}catch{}me.ok?panel():loginView()}
+function loginView(){root.innerHTML=`<div class="login-page">
+  <!-- Panel izquierdo: branding -->
+  <div class="login-left">
+    <img class="login-left-logo" src="/img/turismo.jpg" alt="Turismo Concepción">
+    <h1 class="login-left-title">Dirección de<br><span>Turismo</span></h1>
+    <p class="login-left-sub">Concepción · Tucumán</p>
+    <div class="login-left-divider"></div>
+    <p class="login-left-desc">Sistema de gestión para la administración del sitio de turismo del municipio.</p>
+    <div class="login-left-footer">Panel Administrativo</div>
+  </div>
+  <!-- Panel derecho: formulario -->
+  <div class="login-right">
+    <div class="login-right-inner">
+      <h2>Bienvenido de vuelta</h2>
+      <p class="login-subtitle">Ingresá con tu cuenta municipal para continuar.</p>
+      <form class="lbox" id="lf" autocomplete="off">
+        <div class="field-group">
+          <div class="field-label">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Usuario
+          </div>
+          <input id="loginUser" name="user" placeholder="admin" autocomplete="off" readonly required>
+        </div>
+        <div class="field-group">
+          <div class="field-label">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Contraseña
+          </div>
+          <div class="pw-wrap">
+            <input id="loginPassword" name="password" type="password" placeholder="••••••••" autocomplete="new-password" readonly required>
+            <button type="button" class="pw-toggle" aria-label="Mostrar contraseña"></button>
+          </div>
+        </div>
+        <div class="err" id="le" role="alert" aria-live="polite"></div>
+        <button class="btn login-submit" style="margin-top:20px">
+          Iniciar sesión
+        </button>
+        <div class="login-right-footer">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 8h.01"/></svg>
+          ¿Problemas para ingresar? Contactá al área de Sistemas
+        </div>
+      </form>
+    </div>
+  </div>
+</div>`;['loginUser','loginPassword'].forEach(id=>{const el=document.getElementById(id);if(el){const unlock=()=>{el.removeAttribute('readonly')};el.addEventListener('pointerdown',unlock,{once:true});el.addEventListener('focus',unlock,{once:true});}});wirePasswordToggles(root);$('#lf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const submit=e.target.querySelector('.login-submit');submit.disabled=true;submit.textContent='Ingresando…';$('#le').textContent='';try{await api('/api/login','POST',f);await panel()}catch(x){$('#le').textContent=x.message;submit.disabled=false;submit.textContent='Iniciar sesión'}}}
+async function panel(){
+ D=await api('/api/content');
+ try{formCounts=await api('/api/forms/summary')}catch{formCounts={}}
+ draw();
+}
+const NAV_ICO={
+ banners:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+ atractivos:'<path d="M12 21s-6-5.1-6-10a6 6 0 0 1 12 0c0 4.9-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+ eventos:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ noticias:'<path d="M4 5h12a2 2 0 0 1 2 2v12H6a2 2 0 0 0-2 2z"/><path d="M4 5v14"/>',
+ formularios:'<path d="M8 3h6l4 4v14H8z"/><path d="M14 3v4h4M10 12h6M10 16h6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 8h.01"/>',
+ visitas:'<path d="M4 18V6l8 4 8-4v12"/><path d="M12 10v8"/>',
+ alojamientos:'<path d="M3 20V10l9-6 9 6v10"/><path d="M9 20v-6h6v6"/>',
+ gastronomia:'<path d="M6 3v8a3 3 0 0 0 6 0V3M9 11v10M16 3c2 2 2 5 0 8v9"/>',
+ corredores:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 17 16 7"/>',
+ parquesBanners:'<path d="M4 18 10 6l4 8 2-3 4 7z"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+ security:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+function navIco(key){const d=NAV_ICO[key];return d?`<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`:''}
+function draw(){
+ const nav = Object.entries(SEC)
+   .filter(([k]) => k !== 'formularios' && k !== 'parquesAvisos' && k !== 'parquesNoticias')
+   .map(([k,s]) => {
+     if (k === 'noticias') {
+       return `<div class="nav-group"><button class="t ${cur===k||cur==='formularios'?'on':''}" data-k="${k}">${navIco(k)}<span>${s.n}</span></button><div class="subnav">${['noticias','formularios'].map(type => `<button class="t sub ${cur===type?'on':''}" data-k="${type}"><span>${type === 'noticias' ? 'Noticia' : 'Formulario'}</span></button>`).join('')}</div></div>`;
+     }
+     if (k === 'parquesBanners') {
+       const isParque = cur === 'parquesBanners' || cur === 'parquesAvisos' || cur === 'parquesNoticias' || cur === 'parquesSettings';
+       return `<div class="nav-group"><button class="t ${isParque?'on':''}" data-k="parquesBanners">${navIco('parquesBanners')}<span>P.N. Aconquija</span></button><div class="subnav">
+         <button class="t sub ${cur==='parquesBanners'?'on':''}" data-k="parquesBanners"><span>Banners carrusel</span></button>
+         <button class="t sub ${cur==='parquesAvisos'||cur==='parquesNoticias'?'on':''}" data-k="parquesAvisos"><span>Información y novedades</span></button>
+         <button class="t sub ${cur==='parquesSettings'?'on':''}" data-k="parquesSettings"><span>Acerca e info institucional</span></button>
+       </div></div>`;
+     }
+     return `<button class="t ${cur===k?'on':''}" data-k="${k}">${navIco(k)}<span>${s.n}</span></button>`;
+   }).join('');
+ root.innerHTML=`<div class="app">
+  <header class="admin-topbar">
+    <div class="admin-brand">
+      <img src="/img/turismo.jpg" alt="">
+      <span><b>Dirección de Turismo</b><small>Panel Admin</small></span>
+    </div>
+    <span class="admin-pill">Panel Administrativo</span>
+    <div class="admin-topbar-spacer"></div>
+    <div class="admin-account">
+      <span class="admin-user" title="Administrador">AD</span>
+      <span class="admin-account-txt"><b>Administrador</b><small>Dirección de Turismo</small></span>
+    </div>
+  </header>
+  <aside class="admin-sidebar">
+    <a class="area-switch" href="/" target="_blank" rel="noopener">← Ver el sitio</a>
+    <div class="sidebar-label">CONTENIDO</div>
+    ${nav}
+    <div class="sidebar-label">ADMINISTRACIÓN</div>
+    <button class="t ${cur==='settings'?'on':''}" data-k="settings">${navIco('settings')}<span>Ajustes del sitio</span></button>
+    <button class="t ${cur==='security'?'on':''}" data-k="security">${navIco('security')}<span>Seguridad</span></button>
+    <div class="sidebar-footer"><button class="t" id="out"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7V5a2 2 0 0 1 2-2h7v18h-7a2 2 0 0 1-2-2v-2"/><path d="M15 12H3m0 0 3-3m-3 3 3 3"/></svg><span>Cerrar sesión</span></button></div>
+  </aside>
+  <div class="admin-shell">
+  <main id="main" class="admin-main"></main>
+ </div></div>
+ <div class="ov" id="ov" hidden><div class="mod" id="mod"></div></div>
+  <div class="ov" id="videoPreviewOv" style="z-index:999" hidden>
+    <div class="mod" style="max-width:740px;padding:22px;width:95%">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:10px">
+        <h3 style="margin:0;font-size:1.15rem;display:flex;align-items:center;gap:8px" id="videoPreviewTitle">
+          <span>🎬 Previsualización de video</span>
+        </h3>
+        <button type="button" class="btn g sm" id="closeVideoPreview" style="font-size:1.2rem;padding:2px 10px;line-height:1" title="Cerrar">✕</button>
+      </div>
+      <div id="videoPreviewContent" style="background:#000;border-radius:12px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;min-height:260px"></div>
+      <div style="margin-top:14px;font-size:.85rem;color:var(--mu);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <span id="videoPreviewSource"></span>
+        <button type="button" class="btn sm" id="closeVideoPreviewBtn">Cerrar previsualización</button>
+      </div>
+    </div>
+  </div>`;
+ document.querySelectorAll('aside .t[data-k]').forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw()});
+ $('#out').onclick=async()=>{await api('/api/logout','POST');loginView()};
+ cur==='settings'?settingsView():cur==='parquesSettings'?parquesSettingsView():cur==='security'?securityView():listView();
+}
+function thumb(it){const yId=getYouTubeId(it.youtube||it.video);if(yId)return`<img src="https://img.youtube.com/vi/${yId}/hqdefault.jpg" alt="" style="object-fit:cover">`;const u=it.video||it.image;return u?(isVid(u)?`<video src="${esc(u)}" muted></video>`:`<img src="${esc(u)}" alt="">`):'sin imagen'}
+function listView(){
+ const s=SEC[cur],l=D[cur];
+ const isForm = cur === 'formularios';
+ const pageIco = navIco(cur) ? navIco(cur).replace('nav-ico','page-ico') : '';
+ $('#main').innerHTML=`<div class="page-head"><div><p class="page-kicker">Dirección de Turismo</p><h2>${pageIco}${esc(s.n)} <em>— Sitio web</em></h2><p class="hint">${s.h}<span class="hint-schedule"> En “Agregar” o “Editar” podés programar desde cuándo se muestra y hasta qué fecha permanece publicado.</span></p></div><div class="page-actions"><button class="btn y" data-add>+ Agregar</button></div></div>
+ ${l.length?l.map((it,i)=>{
+   const respCount = isForm ? (formCounts[it.id] || 0) : 0;
+   const linkedFm = cur === 'eventos' && it.formId ? (D.formularios || []).find(f => f.id === it.formId) : null;
+   const hasVid = !!(getYouTubeId(it.youtube || it.video) || isVid(it.video) || (Array.isArray(it.gallery) && it.gallery.some(g => isVid(g.url))));
+    const durationBadge = it.duration ? `⏱️ ${it.duration}s en pantalla` : '';
+    const todayStr = new Date().toISOString().slice(0,10);
+    const isExpiredItem = cur === 'visitas' && it.publishUntil && it.publishUntil < todayStr;
+    const isScheduledItem = cur === 'visitas' && it.publishFrom && it.publishFrom > todayStr;
+    const expBadge = isExpiredItem ? `<span class="badge-expired">⚠️ VENCIDA — actualizá las fechas para republicar</span>` : '';
+    const schBadge = isScheduledItem ? `<span class="badge-scheduled">🕐 PROGRAMADA (aún no visible)</span>` : '';
+    const schedule=[it.publishFrom&&`Visible desde ${it.publishFrom}`,it.publishUntil&&`Visible hasta ${it.publishUntil}`,isForm&&it.startDate&&`Inscripción desde ${it.startDate}`,isForm&&it.endDate&&`Inscripción hasta ${it.endDate}`,linkedFm&&`📝 Formulario: ${linkedFm.title || linkedFm.id}`,durationBadge].filter(Boolean);
+   return `<div class="item${isExpiredItem?' item-expired':''}" ${isExpiredItem?'style="border-left:4px solid #c0392b"':''}><div class="th">${thumb(it)}</div><div class="tx"><b>${esc(it.title||'(sin título)')}${expBadge}${schBadge}</b><small>${esc([it.date,it.place||it.tag].filter(Boolean).join(' · '))}</small>${schedule.length?`<div class="item-schedule">${schedule.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${isForm ? `<div style="margin-top:6px"><span class="response-count">📋 ${respCount} respuesta${respCount===1?'':'s'}</span></div>` : ''}</div>
+ <div class="acts">
+ ${isForm ? `<button class="btn y sm" data-resp="${it.id}">📋 Ver respuestas (${respCount})</button>` : ''}
+ <button class="btn g sm" data-preview="${it.id}" title="Previsualizar publicación">👁️ Previsualizar</button>
+ <button class="btn g sm" data-m="-1" data-id="${it.id}" ${i?'':'disabled'}>↑</button><button class="btn g sm" data-m="1" data-id="${it.id}" ${i<l.length-1?'':'disabled'}>↓</button>
+ <button class="btn sm" data-e="${it.id}">Editar</button><button class="btn r sm" data-d="${it.id}">Borrar</button></div></div>`;
+ }).join(''):`<div class="empty-state"><svg class="empty-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3h6l4 4v14H8z"/><path d="M14 3v4h4M10 12h6M10 16h4"/></svg><p>Todavía no hay elementos cargados.</p><button class="btn y" data-add>Crear el primero</button></div>`}`;
+ const editFields=[...s.f,...PUBLICATION_FIELDS];
+ const openAdd = cur === 'visitas'
+   ? ()=>visitaWizard(editFields, {}, async v=>{await api('/api/'+cur,'POST',v)})
+   : ()=>form(editFields,{},async v=>{await api('/api/'+cur,'POST',v)});
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=openAdd);
+ if (cur === 'visitas') {
+   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>visitaWizard(editFields,l.find(x=>x.id===b.dataset.e)||{},async v=>{await api(`/api/${cur}/${b.dataset.e}`,'PUT',v)}));
+ } else {
+   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>form(editFields,l.find(x=>x.id===b.dataset.e),async v=>{await api(`/api/${cur}/${b.dataset.e}`,'PUT',v)}));
+ }
+ document.querySelectorAll('[data-resp]').forEach(b=>b.onclick=()=>responsesView(l.find(x=>x.id===b.dataset.resp)));
+ document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{
+   const item=l.find(x=>x.id===b.dataset.preview);
+   if(item) previewItemModal(item, cur, editFields);
+ });
+  document.querySelectorAll('[data-prev-vid]').forEach(b=>b.onclick=()=>{
+    const item=l.find(x=>x.id===b.dataset.prevVid);
+    if(!item)return;
+    const vidSrc=item.youtube||item.video||(Array.isArray(item.gallery)?item.gallery.find(g=>isVid(g.url))?.url:'');
+    if(vidSrc){ showVideoPreviewModal(vidSrc, item.title||'Video'); }
+    else { toast('No hay video disponible'); }
+  });
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(confirm('¿Borrar este elemento?')){await api(`/api/${cur}/${b.dataset.d}`,'DELETE');await panel();toast('Borrado')}});
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{await api(`/api/${cur}/${b.dataset.id}/move`,'POST',{dir:+b.dataset.m});await panel()});
+}
+function previewItemModal(it, sectionKey, editFields){
+  const ov=$('#ov'); ov.hidden=false;
+  const secName = SEC[sectionKey]?.n || sectionKey;
+  const yId = getYouTubeId(it.youtube || it.video);
+  const vUrl = it.video && !getYouTubeId(it.video) ? it.video : '';
+  const imgUrl = it.image || '';
+
+  let mediaHtml = '';
+  if (yId) {
+    mediaHtml = `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:16px;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${yId}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>`;
+  } else if (vUrl) {
+    mediaHtml = `<div style="margin-bottom:16px;border-radius:12px;overflow:hidden;background:#000"><video src="${esc(vUrl)}" controls autoplay muted playsinline style="width:100%;max-height:360px;display:block;object-fit:contain"></video></div>`;
+  } else if (imgUrl) {
+    mediaHtml = `<div style="margin-bottom:16px;border-radius:12px;overflow:hidden;background:#f2f5f3"><img src="${esc(imgUrl)}" alt="${esc(it.title||'')}" style="width:100%;max-height:360px;display:block;object-fit:contain"></div>`;
+  }
+
+  const badges = [
+    `<span style="background:#e8f2eb;color:#123b27;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700">${esc(secName)}</span>`,
+    it.tag ? `<span style="background:#fff4cc;color:#6e5200;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700">${esc(it.tag)}</span>` : '',
+    it.date ? `<span style="font-size:.82rem;color:var(--mu)">📅 ${esc(it.date)}</span>` : '',
+    it.place ? `<span style="font-size:.82rem;color:var(--mu)">📍 ${esc(it.place)}</span>` : '',
+    it.extra ? `<span style="font-size:.82rem;color:var(--mu)">ℹ️ ${esc(it.extra)}</span>` : '',
+    it.duration ? `<span style="font-size:.82rem;color:var(--mu)">⏱️ ${esc(it.duration)}s</span>` : ''
+  ].filter(Boolean).join(' ');
+
+  let visitaHtml = '';
+  if (sectionKey === 'visitas') {
+    let pois = [];
+    if (Array.isArray(it.poiPoints)) pois = it.poiPoints;
+    else if (typeof it.poiPoints === 'string') { try { pois = JSON.parse(it.poiPoints); } catch {} }
+    const sched = [it.tourDate && `📅 ${it.tourDate}`, it.startTime && `🕐 Inicio: ${it.startTime}`, it.endTime && `🕔 Fin: ${it.endTime}`].filter(Boolean);
+    if (sched.length || it.startPoint || (Array.isArray(pois) && pois.length) || it.endPoint) {
+      visitaHtml = `<div style="margin-top:16px;padding:14px;background:#f6faf7;border:1px solid #d8e5dc;border-radius:12px">
+        <strong style="display:block;margin-bottom:8px;color:#123b27">🧭 Recorrido de la visita</strong>
+        ${sched.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${sched.map(x=>`<span style="background:#fff;border:1px solid #d8e5dc;padding:3px 10px;border-radius:999px;font-size:.8rem">${esc(x)}</span>`).join('')}</div>` : ''}
+        ${it.startPoint ? `<div style="margin-bottom:6px"><strong>🚩 Inicio:</strong> ${esc(it.startPoint)}</div>` : ''}
+        ${Array.isArray(pois) && pois.length ? `<div style="margin:8px 0"><strong>📍 Puntos de interés:</strong><div style="display:grid;gap:8px;margin-top:6px">${pois.map((p,i)=>`<div style="display:flex;gap:10px;align-items:center;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e4ece6"><b style="min-width:22px;height:22px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:.78rem">${i+1}</b>${p.image?`<img src="${esc(p.image)}" style="width:48px;height:48px;object-fit:cover;border-radius:6px">`:''}<div><div style="font-weight:600;font-size:.9rem">${esc(p.name)}</div>${p.desc?`<div style="font-size:.82rem;color:var(--mu)">${esc(p.desc)}</div>`:''}</div></div>`).join('')}</div></div>` : ''}
+        ${it.endPoint ? `<div style="margin-top:6px"><strong>🏁 Llegada / Fin:</strong> ${esc(it.endPoint)}</div>` : ''}
+      </div>`;
+    }
+  }
+
+  let formHtml = '';
+  if (sectionKey === 'formularios') {
+    const qs = Array.isArray(it.questions) ? it.questions : [];
+    if (it.googleFormUrl) {
+      formHtml = `<div style="margin-top:14px;padding:12px;background:#f6faf7;border-radius:10px;border:1px solid #d8e5dc"><b>🔗 Google Forms vinculado:</b> <a href="${esc(it.googleFormUrl)}" target="_blank" rel="noopener">${esc(it.googleFormUrl)}</a></div>`;
+    } else if (qs.length) {
+      formHtml = `<div style="margin-top:14px;padding:14px;background:#f6faf7;border-radius:12px;border:1px solid #d8e5dc"><strong style="display:block;margin-bottom:8px">📝 Preguntas (${qs.length})</strong><ol style="padding-left:20px;display:grid;gap:6px;font-size:.9rem">${qs.map(q=>`<li><b>${esc(q.label||'Pregunta')}</b> <small style="color:var(--mu)">(${esc(q.type||'text')}${q.required?' · obligatoria':''})</small></li>`).join('')}</ol></div>`;
+    }
+  }
+
+  let gal = [];
+  if (Array.isArray(it.gallery)) gal = it.gallery.filter(g => g && g.url);
+  else if (typeof it.gallery === 'string') { try { gal = JSON.parse(it.gallery).filter(g => g && g.url); } catch {} }
+  const galHtml = gal.length ? `<div style="margin-top:16px"><strong style="display:block;margin-bottom:8px;font-size:.9rem">🖼️ Galería (${gal.length})</strong><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">${gal.map(g=>`<div style="background:#f8faf9;border:1px solid #e1e8e2;border-radius:8px;overflow:hidden">${isVid(g.url)?`<video src="${esc(g.url)}" controls muted style="width:100%;height:96px;object-fit:cover"></video>`:`<img src="${esc(g.url)}" style="width:100%;height:96px;object-fit:cover">`}${g.text?`<div style="padding:6px;font-size:.76rem;color:var(--mu)">${esc(g.text)}</div>`:''}</div>`).join('')}</div></div>` : '';
+
+  const pubDates = (it.publishFrom || it.publishUntil) ? `<div style="margin-top:14px;font-size:.82rem;color:var(--mu);padding:8px 12px;background:#f4f7f5;border-radius:8px">🗓️ Vigencia: ${it.publishFrom ? `desde <b>${esc(it.publishFrom)}</b>` : 'sin fecha inicio'} · ${it.publishUntil ? `hasta <b>${esc(it.publishUntil)}</b>` : 'sin fecha fin'}</div>` : '';
+
+  $('#mod').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e3ebe5">
+      <h3 style="margin:0;font-size:1.15rem">👁️ Previsualización de publicación</h3>
+      <button type="button" class="btn g sm" id="pvCloseTop" style="padding:4px 10px">✕</button>
+    </div>
+    ${mediaHtml}
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">${badges}</div>
+    <h2 style="font-size:1.5rem;margin-bottom:10px;line-height:1.25">${esc(it.title||'(sin título)')}</h2>
+    ${it.description ? `<div style="font-size:.96rem;line-height:1.65;color:#2c3e35;white-space:pre-line">${esc(it.description)}</div>` : '<p style="color:var(--mu);font-style:italic">Sin descripción.</p>'}
+    ${visitaHtml}
+    ${formHtml}
+    ${galHtml}
+    ${it.link ? `<div style="margin-top:14px">🔗 <a href="${esc(it.link)}" target="_blank" rel="noopener" style="color:var(--m);font-weight:600">${esc(it.link)} ↗</a></div>` : ''}
+    ${pubDates}
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid #e3ebe5">
+      <button type="button" class="btn g" id="pvClose">Cerrar</button>
+      <button type="button" class="btn" id="pvEdit">✏️ Editar</button>
+    </div>
+  `;
+  $('#pvCloseTop').onclick = () => { ov.hidden = true; };
+  $('#pvClose').onclick = () => { ov.hidden = true; };
+  $('#pvEdit').onclick = () => {
+    if (sectionKey === 'visitas') visitaWizard(editFields, it, async v => { await api(`/api/${sectionKey}/${it.id}`, 'PUT', v); });
+    else form(editFields, it, async v => { await api(`/api/${sectionKey}/${it.id}`, 'PUT', v); });
+  };
+}
+async function syncPendingResponses(formId){
+ const raw=localStorage.getItem('turismoFormResponses');if(!raw)return {synced:0,remaining:0};
+ const all=JSON.parse(raw),pending=Array.isArray(all[formId])?all[formId]:[];if(!pending.length)return {synced:0,remaining:0};
+ const items=pending.map((item,index)=>item.submissionId?item:{...item,submissionId:`offline-${formId}-${item.submittedAt||'unknown'}-${index}`});
+ all[formId]=items;localStorage.setItem('turismoFormResponses',JSON.stringify(all));
+ const result=await api(`/api/forms/${formId}/sync`,'POST',{items});
+ const resolved=new Set(result.resolvedIds||[]),remaining=items.filter(item=>!resolved.has(item.submissionId));
+ if(remaining.length)all[formId]=remaining;else delete all[formId];
+ localStorage.setItem('turismoFormResponses',JSON.stringify(all));
+ return {synced:result.synced||0,remaining:remaining.length};
+}
+async function responsesView(it){
+ const ov=$('#ov');ov.hidden=false;$('#mod').innerHTML=`<div style="text-align:center;padding:40px;font-size:1.05rem">Cargando respuestas...</div>`;
+ let pendingSync={remaining:0};
+ try{
+   pendingSync=await syncPendingResponses(it.id);
+ }catch{}
+ let responses=[];
+ try{responses=await api(`/api/forms/${it.id}/responses`)}catch(err){$('#mod').innerHTML=`<p class="err">${esc(err.message)}</p><button class="btn g" onclick="$('#ov').hidden=true">Cerrar</button>`;return;}
+ let questions=[];
+ if(it.formConfig){
+   try{const fc=typeof it.formConfig==='string'?JSON.parse(it.formConfig):it.formConfig;if(Array.isArray(fc?.questions))questions=fc.questions}catch{}
+ }
+ if(!questions.length){questions=[{label:'Nombre completo'},{label:'Teléfono / WhatsApp'}];}
+ const schemaForResponse=response=>Array.isArray(response?.questionSnapshot)&&response.questionSnapshot.length?response.questionSnapshot:questions;
+ const questionColumns=[];
+ responses.forEach(response=>schemaForResponse(response).forEach((question,index)=>{
+   const id=question.id||`legacy-${index}`;
+   if(!questionColumns.some(column=>column.id===id))questionColumns.push({id,label:question.label||`Pregunta ${index+1}`});
+ }));
+ const answerFor=(response,column)=>{const schema=schemaForResponse(response),index=schema.findIndex((question,i)=>(question.id||`legacy-${i}`)===column.id);let value=index<0?null:response[`q_${index}`];return Array.isArray(value)?value.join(', '):(value||'-')};
+
+ let viewMode = 'table';
+ let selectedIdx = 0;
+
+ function drawModalContent(){
+   if (selectedIdx >= responses.length) selectedIdx = Math.max(0, responses.length - 1);
+
+   const topTabsHtml = `
+     ${pendingSync.remaining?`<div class="pending-sync-note" role="status">${pendingSync.remaining} respuesta${pendingSync.remaining===1?' permanece':'s permanecen'} pendiente${pendingSync.remaining===1?'':'s'} en este dispositivo y todavía no se sincronizó${pendingSync.remaining===1?'':'aron'}.</div>`:''}
+     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;border-bottom:1px solid #e2eae4;padding-bottom:12px">
+       <div>
+         <h2 style="margin:0;font-size:1.35rem;color:var(--m)">📋 Respuestas: ${esc(it.title)}</h2>
+         <div style="margin-top:6px;display:flex;gap:10px;align-items:center;font-size:.88rem;color:#444">
+           <span>Total registradas: <b style="color:var(--m)">${responses.length}</b></span>
+           ${it.maxParticipants?`<span>· Cupo: <b>${it.maxParticipants}</b></span>`:''}
+         </div>
+       </div>
+       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+         ${responses.length ? `
+           <div style="display:inline-flex;background:#eef3f0;padding:3px;border-radius:8px;gap:4px">
+             <button type="button" class="btn sm ${viewMode==='table'?'':'g'}" id="tabTable" style="${viewMode==='table'?'background:var(--m);color:#fff;font-weight:700':''}">📊 Tabla general</button>
+             <button type="button" class="btn sm ${viewMode==='individual'?'':'g'}" id="tabIndividual" style="${viewMode==='individual'?'background:var(--m);color:#fff;font-weight:700':''}">👤 Ficha individual</button>
+           </div>
+           <button type="button" class="btn sm" id="btnExportCsv" style="background:#1f5a35;color:#fff;font-weight:700">📥 Excel (CSV)</button>
+           <button type="button" class="btn r sm" id="btnClearAllResp">Vaciar todas</button>
+         ` : ''}
+         <button type="button" class="btn g sm" id="btnCloseResp">✕ Cerrar</button>
+       </div>
+     </div>
+   `;
+
+   let bodyHtml = '';
+
+   if (!responses.length) {
+     bodyHtml = `
+       <div style="text-align:center;padding:44px 10px;color:var(--mu)">
+         <div style="font-size:2.6rem;margin-bottom:8px">📭</div>
+         <p style="font-size:1.1rem;font-weight:600;margin:0 0 6px">Todavía no hay respuestas cargadas para este formulario.</p>
+         <small style="color:#888">Las respuestas enviadas por los usuarios desde la página web aparecerán aquí automáticamente.</small>
+       </div>
+     `;
+   } else if (viewMode === 'table') {
+     bodyHtml = `
+       <div style="overflow:auto;max-height:62vh;border:1px solid #dbe3dc;border-radius:10px">
+         <table style="width:100%;border-collapse:collapse;font-size:.9rem;text-align:left">
+           <thead style="background:#f4f7f4;position:sticky;top:0;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.06)">
+             <tr>
+               <th style="padding:10px 12px;border-bottom:2px solid #ccd6ce;width:35px">#</th>
+               <th style="padding:10px 12px;border-bottom:2px solid #ccd6ce;white-space:nowrap">Fecha / Hora</th>
+               ${questionColumns.map(q=>`<th style="padding:10px 12px;border-bottom:2px solid #ccd6ce;min-width:140px">${esc(q.label)}</th>`).join('')}
+               <th style="padding:10px 12px;border-bottom:2px solid #ccd6ce;text-align:center;width:150px">Acciones</th>
+             </tr>
+           </thead>
+           <tbody>
+             ${responses.map((r,i)=>`
+               <tr style="border-bottom:1px solid #eef2ee;background:${i%2===0?'#fff':'#fafbfa'}">
+                 <td style="padding:10px 12px;color:var(--mu);font-weight:700">${i+1}</td>
+                 <td style="padding:10px 12px;white-space:nowrap;color:#555">${r.submittedAt?new Date(r.submittedAt).toLocaleString('es-AR'):'-'}</td>
+                 ${questionColumns.map(column=>`<td style="padding:10px 12px;max-width:240px;word-break:break-word;font-weight:500">${esc(answerFor(r,column))}</td>`).join('')}
+                 <td style="padding:10px 12px;text-align:center;white-space:nowrap">
+                   <button type="button" class="btn sm" data-view-ind="${i}" style="padding:3px 10px;font-size:.82rem;font-weight:700;background:#e7efe9;color:var(--m);margin-right:6px" title="Ver lo que respondió esta persona">👁️ Ver</button>
+                   <button type="button" class="btn r sm" data-del-resp="${r.id}" style="padding:3px 8px;font-size:.82rem" title="Eliminar respuesta">🗑️</button>
+                 </td>
+               </tr>
+             `).join('')}
+           </tbody>
+         </table>
+       </div>
+     `;
+   } else {
+     const currentResp = responses[selectedIdx];
+     const respondentName = currentResp?.q_0 || `Participante #${selectedIdx + 1}`;
+     bodyHtml = `
+       <div style="background:#f4f7f4;border:1px solid #d8e2da;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+         <div style="display:flex;align-items:center;gap:10px">
+           <button type="button" class="btn g sm" id="btnPrevPerson" ${selectedIdx===0?'disabled':''}>◀ Anterior</button>
+           <span style="font-weight:700;font-size:.95rem;color:var(--m)">Persona ${selectedIdx + 1} de ${responses.length}</span>
+           <button type="button" class="btn g sm" id="btnNextPerson" ${selectedIdx>=responses.length-1?'disabled':''}>Siguiente ▶</button>
+         </div>
+         <div style="display:flex;align-items:center;gap:10px">
+           <label style="font-size:.85rem;color:#555;font-weight:600">Saltar a:</label>
+           <select id="selJumpPerson" style="padding:6px 10px;border-radius:6px;border:1px solid #ccd6ce;background:#fff;font-size:.88rem">
+             ${responses.map((r, idx) => `
+               <option value="${idx}" ${idx===selectedIdx?'selected':''}>#${idx + 1} - ${esc(r.q_0 || 'Sin nombre')} (${r.submittedAt ? new Date(r.submittedAt).toLocaleTimeString('es-AR', {hour:'2-digit',minute:'2-digit'}) : ''})</option>
+             `).join('')}
+           </select>
+           <button type="button" class="btn r sm" data-del-resp="${currentResp.id}" style="padding:6px 12px;font-size:.85rem">🗑️ Eliminar respuesta</button>
+         </div>
+       </div>
+
+       <div style="max-height:55vh;overflow:auto;padding-right:4px">
+         <div style="background:#fff;border-left:5px solid var(--m);border:1px solid #dce5dd;border-left-width:5px;border-radius:10px;padding:14px 18px;margin-bottom:14px">
+           <div style="font-size:.85rem;color:#666">Fecha y hora de envío: <b style="color:#222">${currentResp.submittedAt ? new Date(currentResp.submittedAt).toLocaleString('es-AR') : '-'}</b></div>
+           <div style="font-size:1.15rem;font-weight:700;color:var(--m);margin-top:4px">${esc(respondentName)}</div>
+         </div>
+
+         ${schemaForResponse(currentResp).map((q, idx) => {
+           const val = currentResp[`q_${idx}`];
+           return `
+             <div style="background:#fff;border:1px solid #dbe4dc;border-radius:10px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.03)">
+               <div style="font-size:.85rem;font-weight:700;color:#6d8073;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Pregunta ${idx + 1}</div>
+               <div style="font-size:1.02rem;font-weight:700;color:#202124;margin-bottom:10px">${esc(q.label || `Pregunta ${idx + 1}`)}</div>
+               <div style="background:#f7f9f7;border:1px solid #e1e9e3;border-radius:8px;padding:12px 14px;font-size:1.02rem;color:#183625;font-weight:600;min-height:44px;display:flex;align-items:center;word-break:break-word">
+                 ${val ? esc(val) : '<span style="color:#999;font-weight:400;font-style:italic">(Sin respuesta)</span>'}
+               </div>
+             </div>
+           `;
+         }).join('')}
+       </div>
+     `;
+   }
+
+   $('#mod').innerHTML = topTabsHtml + bodyHtml;
+
+   $('#btnCloseResp').onclick=()=>ov.hidden=true;
+   ov.onclick=e=>{if(e.target===ov)ov.hidden=true;};
+
+   $('#tabTable')?.addEventListener('click', () => { viewMode = 'table'; drawModalContent(); });
+   $('#tabIndividual')?.addEventListener('click', () => { viewMode = 'individual'; drawModalContent(); });
+
+   $('#mod').querySelectorAll('[data-view-ind]').forEach(b => {
+     b.onclick = () => {
+       selectedIdx = Number(b.dataset.viewInd);
+       viewMode = 'individual';
+       drawModalContent();
+     };
+   });
+
+   $('#btnPrevPerson')?.addEventListener('click', () => {
+     if (selectedIdx > 0) { selectedIdx--; drawModalContent(); }
+   });
+   $('#btnNextPerson')?.addEventListener('click', () => {
+     if (selectedIdx < responses.length - 1) { selectedIdx++; drawModalContent(); }
+   });
+   $('#selJumpPerson')?.addEventListener('change', e => {
+     selectedIdx = Number(e.target.value);
+     drawModalContent();
+   });
+
+   const btnExport=$('#btnExportCsv');
+   if(btnExport){
+     btnExport.onclick=()=>{
+       const headers=['#','Fecha y hora',...questionColumns.map(q=>q.label)];
+       const rows=responses.map((r,i)=>{
+         const dateStr=r.submittedAt?new Date(r.submittedAt).toLocaleString('es-AR'):'';
+         const answers=questionColumns.map(column=>`"${String(answerFor(r,column)==='-'?'':answerFor(r,column)).replace(/"/g,'""')}"`);
+         return [i+1,`"${dateStr}"`,...answers].join(';');
+       });
+       const csvContent='\uFEFF'+[headers.map(h=>`"${h.replace(/"/g,'""')}"`).join(';'),...rows].join('\r\n');
+       const blob=new Blob([csvContent],{type:'text/csv;charset=utf-8;'});
+       const link=document.createElement('a');
+       link.href=URL.createObjectURL(blob);
+       link.download=`respuestas_${it.title.toLowerCase().replace(/[^a-z0-9]/g,'_')}.csv`;
+       link.click();
+     };
+   }
+
+   const btnClear=$('#btnClearAllResp');
+   if(btnClear){
+     btnClear.onclick=async()=>{
+       if(confirm('¿Vaciar todas las respuestas de este formulario?')){
+         await api(`/api/forms/${it.id}/responses`,'DELETE');
+         responses=[];formCounts[it.id]=0;drawModalContent();await panel();toast('Respuestas vaciadas');
+       }
+     };
+   }
+
+   $('#mod').querySelectorAll('[data-del-resp]').forEach(b=>{
+     b.onclick=async()=>{
+       const respId=b.dataset.delResp;
+       if(confirm('¿Eliminar esta respuesta?')){
+         await api(`/api/forms/${it.id}/responses/${respId}`,'DELETE');
+         responses=responses.filter(x=>x.id!==respId);
+         formCounts[it.id]=responses.length;
+         if (selectedIdx >= responses.length) selectedIdx = Math.max(0, responses.length - 1);
+         if (!responses.length) viewMode = 'table';
+         drawModalContent();await panel();toast('Respuesta eliminada');
+       }
+     };
+   });
+ }
+
+ drawModalContent();
+}
+const poiRow=(item={}, idx=0)=>{
+  const safe = item || {};
+  const name = safe.name || '';
+  const desc = safe.desc || '';
+  const image = safe.image || '';
+  const geoCoords = safe.geoCoords || '';
+  const geoName = safe.geoName || '';
+  return `<div class="poi-row" data-poi-row="${idx}" style="background:#f9fbf9;padding:12px;border-radius:12px;border:1px solid #dbe5dc;margin-top:10px">
+    <div style="display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:end">
+      <div><label style="font-size:.8rem;font-weight:600;color:var(--mu)">Nombre del punto de interés</label><input type="text" placeholder="Ej.: Catedral Inmaculada Concepción" value="${esc(name)}" data-poi-name="${idx}"></div>
+      <div><label style="font-size:.8rem;font-weight:600;color:var(--mu)">Qué ver / Reseña breve</label><input type="text" placeholder="Ej.: Templo centenario y patrimonio histórico" value="${esc(desc)}" data-poi-desc="${idx}"></div>
+      <div><button type="button" class="btn g sm" data-poi-remove="${idx}" style="margin-bottom:2px">Quitar</button></div>
+    </div>
+    <div style="margin-top:8px">
+      <label style="font-size:.8rem;font-weight:600;color:var(--mu)">🖼️ Imagen del POI (opcional)</label>
+      <div class="fl drop-zone" data-dropzone style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <input type="file" accept="image/*" data-poi-img-file="${idx}">
+        <button type="button" class="btn g sm" data-poi-img-clr="${idx}">Quitar</button>
+        <div class="drop-hint">📎 Arrastrá aquí la imagen</div>
+      </div>
+      <input type="hidden" value="${esc(image)}" data-poi-img="${idx}">
+      <div class="poi-img-prev" data-poi-img-prev="${idx}">${image ? `<img src="${esc(image)}" style="max-height:80px;border-radius:8px;margin-top:6px;object-fit:cover">` : ''}</div>
+    </div>
+  </div>`;
+};
+function field(f,v){const[k,l,t]=f,val=v[k]||'';
+ if(t==='formSelect'){
+   const forms = Array.isArray(D?.formularios) ? D.formularios : [];
+   return `<label>${l}</label><select name="${k}">
+     <option value="">-- Sin formulario vinculado --</option>
+     ${forms.map(fm => `<option value="${esc(fm.id)}" ${val === fm.id ? 'selected' : ''}>📋 ${esc(fm.title || '(Sin título)')} (ID: ${esc(fm.id)})</option>`).join('')}
+   </select><p class="field-help" style="margin-top:4px;font-size:.8rem;color:var(--mu)">Al vincular un formulario, aparecerá el botón de inscripción directa tanto en el carrusel como al abrir “Ver información completa”.</p>`;
+ }
+ if(t==='duration'){
+    const durVal = val || (cur==='parquesBanners'?'10':(cur==='eventos'?'10':'15'));
+    return `<label>${l}</label>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div style="position:relative;width:120px">
+        <input name="${k}" type="number" min="3" max="300" step="1" value="${esc(durVal)}" style="padding-right:36px;font-weight:700" id="dur_${k}">
+        <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:.85rem;font-weight:600">seg</span>
+      </div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap" class="dur-presets">
+        <button type="button" class="btn g sm" onclick="this.closest('form').querySelector('#dur_${k}').value=5">5s</button>
+        <button type="button" class="btn g sm" onclick="this.closest('form').querySelector('#dur_${k}').value=10">10s</button>
+        <button type="button" class="btn g sm" onclick="this.closest('form').querySelector('#dur_${k}').value=15">15s</button>
+        <button type="button" class="btn g sm" onclick="this.closest('form').querySelector('#dur_${k}').value=20">20s</button>
+        <button type="button" class="btn g sm" onclick="this.closest('form').querySelector('#dur_${k}').value=30">30s</button>
+        <button type="button" class="btn g sm" onclick="this.closest('form').querySelector('#dur_${k}').value=60">60s</button>
+      </div>
+    </div>
+    <p class="field-help" style="margin-top:4px;font-size:.82rem;color:var(--mu);line-height:1.4">⏱️ Tiempo de permanencia antes de pasar al siguiente banner. Si el video es más corto, comenzará de nuevo en bucle. Si el video es más largo que este tiempo, avanzará automáticamente al siguiente banner al cumplirse los segundos asignados.</p>`;
+  }
+  if(k==='youtube'||k==='liveCamUrl'){
+    const yId=getYouTubeId(val);
+    return `<label>${l}</label>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input name="${k}" type="text" placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/..." value="${esc(val)}" data-yt-input style="flex:1;min-width:240px">
+      <button type="button" class="btn g sm" data-prev-yt="${k}" style="white-space:nowrap;font-weight:600">▶ Previsualizar video</button>
+    </div>
+    <div class="prev" id="pv-yt">${yId?`<img src="https://img.youtube.com/vi/${yId}/hqdefault.jpg" alt="Vista previa YouTube" style="max-height:120px;border-radius:10px;object-fit:cover;margin-top:6px;box-shadow:0 2px 8px #0002">`:''}</div>`;
+  }
+ if(t==='formBuilder'){
+   let parsed = { questions: [] };
+   if (val) {
+     if (typeof val === 'object') parsed = val;
+     else if (typeof val === 'string') {
+       try { parsed = JSON.parse(val); } catch {}
+     }
+   }
+   const questions = Array.isArray(parsed?.questions) && parsed.questions.length ? parsed.questions : [
+     { label: 'Nombre completo', type: 'text', required: true },
+     { label: 'Teléfono / WhatsApp', type: 'tel', required: true }
+   ];
+   return `
+     <label style="font-size:1.05rem;font-weight:700;margin-top:12px;display:block">
+       <span>${l}</span>
+     </label>
+     <div class="form-builder-wrap" data-form-builder="${k}">
+       <div class="fb-questions-list" style="display:grid;gap:12px">
+         ${questions.map((q, idx) => fbQuestionHtml(q, idx)).join('')}
+       </div>
+       <button type="button" class="btn g sm fb-add-q" style="width:100%;padding:10px;border:2px dashed #b7cabb;font-weight:700;color:var(--m);background:#fff;border-radius:10px;cursor:pointer">+ Agregar pregunta</button>
+       <input type="hidden" name="${k}" value='${esc(JSON.stringify({ questions }))}' data-form-json="${k}">
+     </div>
+   `;
+ }
+ if(t==='poiBuilder'){
+   let items = [];
+   if (Array.isArray(val)) items = val;
+   else if (typeof val === 'string' && val.trim()) {
+     try { const p = JSON.parse(val); if (Array.isArray(p)) items = p; } catch {}
+   }
+   const rows = items.length ? items.map((it, idx) => poiRow(it, idx)).join('') : poiRow({}, 0);
+   return `<label style="font-size:1.02rem;font-weight:700;margin-top:10px;display:block"><span>${l}</span></label>
+   <div class="poi-editor" data-poi-editor="${k}">
+     <div class="poi-rows-list">${rows}</div>
+     <button type="button" class="btn g sm" data-poi-add="${k}" style="margin-top:10px;background:#fff;border:1.5px dashed #2f8f5a;color:#183d29;font-weight:700">+ Agregar punto de interés</button>
+     <input type="hidden" name="${k}" value='${esc(JSON.stringify(items))}' data-poi-json="${k}">
+   </div>
+   <p class="field-help" style="margin-top:4px;font-size:.82rem;color:var(--mu)">Agregá los atractivos o hitos intermedios del circuito. Cada uno tendrá su ficha explicativa y puntero individual en el mapa.</p>`;
+ }
+ if(t==='routePoints'){
+   return `<label>${l}</label><textarea name="${k}" rows="5" placeholder="1. Plaza Mitre (Punto de encuentro)\n2. Catedral Inmaculada Concepción\n3. Museo Nasif Estéfano\n4. Terminal de Ómnibus">${esc(val)}</textarea><p class="field-help" style="margin-top:4px;font-size:.82rem;color:var(--mu);line-height:1.4">Ingresá los puntos o paradas en orden (uno por línea o separados por coma). El sistema conectará los puntos y trazará la ruta en Google Maps automáticamente.</p>`;
+ }
+ if(t==='routeMapUrl'){
+   return `<label>${l}</label><input name="${k}" type="text" placeholder="https://www.google.com/maps/dir/... o enlace de Google My Maps" value="${esc(val)}"><p class="field-help" style="margin-top:4px;font-size:.82rem;color:var(--mu);line-height:1.4">Opcional. Si ya tenés una ruta diseñada en Google Maps o Google My Maps, pegá acá el enlace para incrustarla directamente.</p>`;
+ }
+ if(t==='area')return`<label>${l}</label><textarea name="${k}">${esc(val)}</textarea>`;
+ if(t==='bool')return`<label>${l}</label><label class="switch"><input type="checkbox" name="${k}" value="1" ${val ? 'checked' : ''}><span class="switch-slider"></span></label>`;
+ if(t==='img'||t==='vid')return`<label>${l}</label><div class="fl drop-zone" data-dropzone style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="file" accept="${t==='img'?'image/*':'video/mp4,video/webm'}" data-up="${k}">${t==='vid'?`<button type="button" class="btn g sm" data-prev-file="${k}" style="font-weight:600">▶ Previsualizar video</button>`:''}<button type="button" class="btn g sm" data-clr="${k}">Quitar</button><div class="drop-hint">📎 Podés arrastrar y soltar el archivo aquí (desde descargas o tu carpeta)</div></div>${t==='vid'&&cur==='eventos'?'<p class="field-help">Podés configurar la duración del carrusel arriba.</p>':''}<div class="bar"><i></i></div><input type="hidden" name="${k}" value="${esc(val)}"><div class="prev" id="pv-${k}">${val?prev(val):''}</div>`;
+ if(t==='gallery'){
+   const items = Array.isArray(val) ? val : [];
+   const rows = items.length ? items.map((it, idx) => galleryRow(it, idx)).join('') : galleryRow(null, 0);
+   return `<label>${l}</label><div class="gallery-editor" data-gallery-editor="${k}">${rows}<button type="button" class="btn g sm" data-gallery-add="${k}" style="margin-top:10px">+ Agregar archivo</button></div><input type="hidden" name="${k}" value='${esc(JSON.stringify(items))}' data-gallery-json="${k}">`;
+ }
+ return`<label>${l}</label><input name="${k}" type="${t==='date'?'date':t==='time'?'time':'text'}" value="${esc(val)}">`}
+const prev=u=>isVid(u)?`<video src="${esc(u)}" muted controls></video>`:`<img src="${esc(u)}" alt="">`;
+const galleryPreview=(url, type='image') => !url ? '' : `<div class="prev" style="margin-top:8px;display:flex;align-items:center;justify-content:flex-start;">${type === 'video' || isVid(url) ? `<video src="${esc(url)}" muted controls playsinline></video>` : `<img src="${esc(url)}" alt="" style="max-height:120px;border-radius:10px;object-fit:cover">`}</div>`;
+const galleryRow=(item={}, idx=0)=>{ const safe = item || {}; const type = safe.type || 'image'; const url = safe.url || ''; const text = safe.text || ''; return `<div class="gallery-row" data-gallery-row="${idx}">
+  <div><label>Tipo</label><select data-gallery-type="${idx}"><option value="image" ${type==='image'?'selected':''}>Imagen</option><option value="video" ${type==='video'?'selected':''}>Video</option></select></div>
+  <div class="file-wrap drop-zone" data-dropzone><label>Archivo</label><input type="file" accept="image/*,video/mp4,video/webm" data-gallery-file="${idx}"><div class="drop-hint">📎 Arrastrá aquí imagen o video</div><input type="hidden" value="${esc(url)}" data-gallery-url="${idx}">${url ? galleryPreview(url, type) : ''}</div>
+  <div class="text-wrap"><label>Texto</label><textarea data-gallery-text="${idx}" placeholder="Ej.: Complejo Samay Cochuna">${esc(text)}</textarea></div>
+  <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><button type="button" class="btn g sm" data-gallery-up="${idx}" title="Subir">↑</button><button type="button" class="btn g sm" data-gallery-down="${idx}" title="Bajar">↓</button><button type="button" class="btn g sm" data-gallery-remove="${idx}">Quitar</button></div>
+</div>`; };
+const makeQuestionId=()=>window.crypto?.randomUUID?.()||`q-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`;
+const fbQuestionHtml = (q = {}, idx = 0) => {
+  const label = q.label || '';
+  const id = q.id || makeQuestionId();
+  const type = q.type || 'text';
+  const required = !!q.required;
+  const options = Array.isArray(q.options) && q.options.length ? q.options : ['Opción 1', 'Opción 2'];
+  const hasOptions = ['radio', 'checkbox', 'select'].includes(type);
+
+  return `
+    <div class="fb-q-card" data-fb-q="${idx}" data-fb-id="${esc(id)}">
+      <div class="fb-q-head">
+        <span class="fb-q-num">Pregunta ${idx + 1}</span>
+        <div class="fb-q-actions"><button type="button" class="btn g sm fb-move-q" data-dir="-1" title="Subir pregunta" aria-label="Subir pregunta">↑</button><button type="button" class="btn g sm fb-move-q" data-dir="1" title="Bajar pregunta" aria-label="Bajar pregunta">↓</button><button type="button" class="btn r sm fb-del-q" title="Eliminar pregunta" style="padding:4px 10px;font-size:.8rem">✕ Quitar</button></div>
+      </div>
+      <div class="fb-q-grid">
+        <div>
+          <label style="font-size:.82rem;color:var(--mu);margin-bottom:4px;display:block">Pregunta / Campo</label>
+          <input type="text" class="fb-q-label" value="${esc(label)}" placeholder="Ej.: Nombre completo, Correo, ¿Asistirás?">
+        </div>
+        <div>
+          <label style="font-size:.82rem;color:var(--mu);margin-bottom:4px;display:block">Tipo de respuesta</label>
+          <select class="fb-q-type">
+            <option value="text" ${type==='text'?'selected':''}>📝 Respuesta corta</option>
+            <option value="textarea" ${type==='textarea'?'selected':''}>📄 Párrafo</option>
+            <option value="radio" ${type==='radio'?'selected':''}>🔘 Varias opciones</option>
+            <option value="checkbox" ${type==='checkbox'?'selected':''}>☑️ Casillas de verificación</option>
+            <option value="select" ${type==='select'?'selected':''}>🔻 Menú desplegable</option>
+            <option value="email" ${type==='email'?'selected':''}>✉️ Correo electrónico</option>
+            <option value="tel" ${type==='tel'?'selected':''}>📞 Teléfono / WhatsApp</option>
+            <option value="number" ${type==='number'?'selected':''}>🔢 Número</option>
+          </select>
+        </div>
+      </div>
+      <div class="fb-opts-box" style="display:${hasOptions ? 'grid' : 'none'}">
+        <label style="font-size:.82rem;font-weight:600;color:var(--mu)">Opciones de respuesta:</label>
+        <div class="fb-opts-list" style="display:grid;gap:6px">
+          ${options.map((opt, oi) => `
+            <div class="fb-opt-row">
+              <span style="font-size:.9rem;color:var(--mu)">${type==='checkbox'?'☑':'🔘'}</span>
+              <input type="text" class="fb-opt-input" value="${esc(opt)}" placeholder="Opción ${oi + 1}">
+              <button type="button" class="btn g sm fb-del-opt" style="padding:2px 8px" title="Quitar opción">✕</button>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" class="btn g sm fb-add-opt" style="justify-self:start;margin-top:6px">+ Añadir opción</button>
+      </div>
+      <div class="fb-q-foot">
+        <label class="fb-req-toggle">
+          <input type="checkbox" class="fb-q-req" ${required ? 'checked' : ''}>
+          <span>Obligatoria (*)</span>
+        </label>
+      </div>
+    </div>
+  `;
+};
+function syncFormBuilder(box) {
+  box.querySelectorAll('[data-form-builder]').forEach(builder => {
+    const key = builder.dataset.formBuilder;
+    const cards = builder.querySelectorAll('.fb-q-card');
+    const questions = [];
+    cards.forEach(card => {
+      const label = card.querySelector('.fb-q-label')?.value.trim() || '';
+      const type = card.querySelector('.fb-q-type')?.value || 'text';
+      const required = !!card.querySelector('.fb-q-req')?.checked;
+      const options = [...card.querySelectorAll('.fb-opt-input')].map(inp => inp.value.trim()).filter(Boolean);
+      questions.push({ id: card.dataset.fbId || makeQuestionId(), label, type, required, options });
+    });
+    const hidden = box.querySelector(`[data-form-json="${key}"]`);
+    if (hidden) hidden.value = JSON.stringify({ questions });
+  });
+}
+function bindFormBuilderEvents(box) {
+  box.querySelectorAll('[data-form-builder]').forEach(builder => {
+    builder.querySelectorAll('.fb-move-q').forEach(btn => btn.onclick=()=>{
+      const card=btn.closest('.fb-q-card'), direction=Number(btn.dataset.dir), neighbor=direction<0?card.previousElementSibling:card.nextElementSibling;
+      if(!neighbor)return;
+      if(direction<0)card.parentElement.insertBefore(card,neighbor);else card.parentElement.insertBefore(neighbor,card);
+      builder.querySelectorAll('.fb-q-card').forEach((item,i)=>{item.dataset.fbQ=i;item.querySelector('.fb-q-num').textContent=`Pregunta ${i+1}`});
+      syncFormBuilder(box);
+    });
+    builder.querySelectorAll('.fb-del-q').forEach(btn => btn.onclick = () => {
+      if(builder.querySelectorAll('.fb-q-card').length<=1){toast('El formulario debe tener al menos una pregunta');return}
+      btn.closest('.fb-q-card')?.remove();
+      builder.querySelectorAll('.fb-q-card').forEach((c, i) => c.querySelector('.fb-q-num').textContent = `Pregunta ${i + 1}`);
+      syncFormBuilder(box);
+    });
+    builder.querySelectorAll('.fb-q-type').forEach(sel => sel.onchange = () => {
+      const card = sel.closest('.fb-q-card');
+      const boxOpts = card.querySelector('.fb-opts-box');
+      const hasOpts = ['radio', 'checkbox', 'select'].includes(sel.value);
+      if (boxOpts) boxOpts.style.display = hasOpts ? 'grid' : 'none';
+      card.querySelectorAll('.fb-opt-row span').forEach(sp => sp.textContent = sel.value === 'checkbox' ? '☑' : '🔘');
+      syncFormBuilder(box);
+    });
+    builder.querySelectorAll('.fb-q-label').forEach(inp => inp.oninput = () => syncFormBuilder(box));
+    builder.querySelectorAll('.fb-q-req').forEach(chk => chk.onchange = () => syncFormBuilder(box));
+    builder.querySelectorAll('.fb-opt-input').forEach(inp => inp.oninput = () => syncFormBuilder(box));
+    builder.querySelectorAll('.fb-del-opt').forEach(btn => btn.onclick = () => {
+      btn.closest('.fb-opt-row')?.remove();
+      syncFormBuilder(box);
+    });
+    builder.querySelectorAll('.fb-add-opt').forEach(btn => btn.onclick = () => {
+      const list = btn.closest('.fb-opts-box').querySelector('.fb-opts-list');
+      const card = btn.closest('.fb-q-card');
+      const type = card.querySelector('.fb-q-type')?.value || 'radio';
+      const count = list.querySelectorAll('.fb-opt-row').length + 1;
+      const row = document.createElement('div');
+      row.className = 'fb-opt-row';
+      row.innerHTML = `
+        <span style="font-size:.9rem;color:var(--mu)">${type==='checkbox'?'☑':'🔘'}</span>
+        <input type="text" class="fb-opt-input" value="Opción ${count}" placeholder="Opción ${count}">
+        <button type="button" class="btn g sm fb-del-opt" style="padding:2px 8px" title="Quitar opción">✕</button>
+      `;
+      list.appendChild(row);
+      row.querySelector('.fb-del-opt').onclick = () => { row.remove(); syncFormBuilder(box); };
+      row.querySelector('.fb-opt-input').oninput = () => syncFormBuilder(box);
+      syncFormBuilder(box);
+    });
+  });
+}
+function trackUpload(form){
+ if(!form)return ()=>{};
+ form.dataset.pendingUploads=String((Number(form.dataset.pendingUploads)||0)+1);
+ const save=form.querySelector('button[type="submit"],button:not([type])');if(save)save.disabled=true;
+ let finished=false;
+ return ()=>{if(finished)return;finished=true;const pending=Math.max(0,(Number(form.dataset.pendingUploads)||1)-1);form.dataset.pendingUploads=String(pending);if(!pending&&save?.isConnected)save.disabled=false};
+}
+function wireDropZone(zone, onFile) {
+  if (!zone || zone.dataset.dropWired) return;
+  zone.dataset.dropWired = '1';
+  let depth = 0;
+  ['dragenter', 'dragover'].forEach(ev => {
+    zone.addEventListener(ev, e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (ev === 'dragenter') depth++;
+      zone.classList.add('drag-over');
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    });
+  });
+  zone.addEventListener('dragleave', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    depth = Math.max(0, depth - 1);
+    if (depth === 0) zone.classList.remove('drag-over');
+  });
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    depth = 0;
+    zone.classList.remove('drag-over');
+    const file = e.dataTransfer?.files?.[0];
+    if (!file) { toast('No se detectó ningún archivo al soltar'); return; }
+    onFile(file);
+  });
+}
+function bind(box){
+ box.querySelectorAll('[data-up]').forEach(inp=>{
+  const uploadSingle = file => {
+   if(!file)return;
+   const k=inp.dataset.up,bar=inp.closest('.fl')?.nextElementSibling?.querySelector('i');
+   const finish=trackUpload(inp.closest('form')),x=new XMLHttpRequest(),fd=new FormData();fd.append('file',file);x.open('POST','/api/upload');
+   x.upload.onprogress=e=>{if(e.lengthComputable&&bar)bar.style.width=(e.loaded/e.total*100)+'%'};
+   x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch{}if(x.status===200){box.querySelector(`[name="${k}"]`).value=j.url;box.querySelector(`#pv-${k}`).innerHTML=prev(j.url);toast('Archivo subido')}else{toast(j.error||'Error al subir');if(bar)bar.style.width=0}finish()};
+   x.onerror=()=>{toast('Error de red');finish()};x.send(fd);
+  };
+  inp.onchange=()=>uploadSingle(inp.files[0]);
+  wireDropZone(inp.closest('[data-dropzone]'), file => {
+   try{const dt=new DataTransfer();dt.items.add(file);inp.files=dt.files}catch{}
+   uploadSingle(file);
+  });
+ });
+ box.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{box.querySelector(`[name=${b.dataset.clr}]`).value='';$('#pv-'+b.dataset.clr).innerHTML=''});
+  box.querySelectorAll('[data-prev-yt]').forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.prevYt;
+    const inp = box.querySelector(`[name="${k}"]`);
+    const val = inp?.value?.trim();
+    if (!val) { toast('Pegá un enlace de YouTube primero para previsualizarlo'); inp?.focus(); return; }
+    showVideoPreviewModal(val, 'Video de YouTube');
+  });
+  box.querySelectorAll('[data-prev-file]').forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.prevFile;
+    const inp = box.querySelector(`[name="${k}"]`);
+    const val = inp?.value?.trim();
+    if (!val) { toast('Seleccioná o subí un archivo de video primero para previsualizarlo'); return; }
+    showVideoPreviewModal(val, 'Video local');
+  });
+ box.querySelectorAll('[data-yt-input]').forEach(inp=>{inp.oninput=()=>{const yId=getYouTubeId(inp.value);const pv=box.querySelector('#pv-yt');if(pv)pv.innerHTML=yId?`<img src="https://img.youtube.com/vi/${yId}/hqdefault.jpg" alt="Vista previa YouTube" style="max-height:120px;border-radius:10px;object-fit:cover;margin-top:6px;box-shadow:0 2px 8px #0002">`:'';};});
+ box.querySelectorAll('[data-gallery-add]').forEach(btn=>btn.onclick=()=>{
+   const editor=btn.closest('[data-gallery-editor]');
+   const rows=editor.querySelectorAll('[data-gallery-row]');
+   const idx=[...rows].reduce((max,row)=>Math.max(max,Number(row.dataset.galleryRow)||0),-1)+1;
+   const row=document.createElement('div'); row.innerHTML=galleryRow({}, idx); editor.insertBefore(row.firstElementChild, btn);
+   bindGalleryRow(editor, idx);
+ });
+ box.querySelectorAll('[data-gallery-remove]').forEach(btn=>btn.onclick=()=>{
+   const row=btn.closest('[data-gallery-row]'); row?.remove(); syncGallery(box);
+ });
+ box.querySelectorAll('[data-gallery-row]').forEach(row => {
+   const idx = Number(row.dataset.galleryRow);
+   bindGalleryRow(row.closest('[data-gallery-editor]'), idx);
+ });
+ box.querySelectorAll('[data-gallery-type]').forEach(sel=>sel.onchange=()=>syncGallery(box));
+ box.querySelectorAll('[data-gallery-text]').forEach(txt => txt.oninput = () => syncGallery(box));
+ syncGallery(box);
+ box.querySelectorAll('[data-poi-add]').forEach(btn => btn.onclick = () => {
+    const editor = btn.closest('[data-poi-editor]');
+    const list = editor.querySelector('.poi-rows-list');
+    const rows = list.querySelectorAll('[data-poi-row]');
+    const idx = [...rows].reduce((max, row) => Math.max(max, Number(row.dataset.poiRow) || 0), -1) + 1;
+    const div = document.createElement('div');
+    div.innerHTML = poiRow({}, idx);
+    list.appendChild(div.firstElementChild);
+    bindPoiEvents(box);
+    syncPoi(box);
+  });
+  bindPoiEvents(box);
+  syncPoi(box);
+  box.querySelectorAll('.fb-add-q').forEach(btn=>btn.onclick=()=>{
+   const builder=btn.closest('[data-form-builder]');
+   const list=builder.querySelector('.fb-questions-list');
+   const count=list.querySelectorAll('.fb-q-card').length;
+   const wrap=document.createElement('div');
+   wrap.innerHTML=fbQuestionHtml({label:'',type:'text',required:false}, count);
+   list.appendChild(wrap.firstElementChild);
+   bindFormBuilderEvents(box);
+   syncFormBuilder(box);
+ });
+ bindFormBuilderEvents(box);
+ syncFormBuilder(box);
+}
+function bindGalleryRow(editor, idx){
+ const inp=editor.querySelector(`[data-gallery-file="${idx}"]`); if(!inp) return;
+ const uploadGalleryFile = file => {
+  if(!file) return;
+  const row=inp.closest('[data-gallery-row]');
+  const sel=row?.querySelector('select');
+  if (sel && (file.type?.startsWith('video/') || /\.(mp4|webm|mov)$/i.test(file.name))) sel.value='video';
+  else if (sel && file.type?.startsWith('image/')) sel.value='image';
+  const type=sel?.value||'image';
+  const finish=trackUpload(editor.closest('form'));
+  const x=new XMLHttpRequest(), fd=new FormData(); fd.append('file',file); x.open('POST','/api/upload');
+  x.onload=()=>{ let j={}; try { j = JSON.parse(x.responseText) } catch {} if(x.status===200){ row.querySelector(`[data-gallery-url="${idx}"]`).value = j.url; const prevWrap = row.querySelector('.prev'); if (prevWrap) prevWrap.outerHTML = galleryPreview(j.url, type); else { const wrap = document.createElement('div'); wrap.innerHTML = galleryPreview(j.url, type); row.querySelector('.file-wrap')?.appendChild(wrap.firstElementChild); } syncGallery(editor.closest('form')); toast('Archivo subido'); } else toast(j.error||'Error al subir'); finish() };
+  x.onerror=()=>{toast('Error de red');finish()}; x.send(fd);
+ };
+ inp.onchange=()=>uploadGalleryFile(inp.files[0]);
+ wireDropZone(inp.closest('[data-dropzone]'), file => {
+  try{const dt=new DataTransfer();dt.items.add(file);inp.files=dt.files}catch{}
+  uploadGalleryFile(file);
+ });
+ const sel=editor.querySelector(`[data-gallery-type="${idx}"]`); sel?.addEventListener('change',()=>{ const row = sel.closest('[data-gallery-row]'); const url = row?.querySelector('[data-gallery-url]')?.value || ''; const wrap = row?.querySelector('.prev'); if (wrap && url) wrap.outerHTML = galleryPreview(url, sel.value); syncGallery(editor.closest('form')); });
+ const txt = editor.querySelector(`[data-gallery-text="${idx}"]`); txt?.addEventListener('input',()=>syncGallery(editor.closest('form')));
+ const rm=editor.querySelector(`[data-gallery-remove="${idx}"]`); rm?.addEventListener('click',()=>{ const row=rm.closest('[data-gallery-row]'); row?.remove(); updateGalleryOrderButtons(editor); syncGallery(editor.closest('form')); });
+ const up=editor.querySelector(`[data-gallery-up="${idx}"]`); up?.addEventListener('click',()=>{ const row=up.closest('[data-gallery-row]'); const prevRow=row?.previousElementSibling; if(prevRow && prevRow.matches('[data-gallery-row]')){ editor.insertBefore(row, prevRow); updateGalleryOrderButtons(editor); syncGallery(editor.closest('form')); } });
+ const dn=editor.querySelector(`[data-gallery-down="${idx}"]`); dn?.addEventListener('click',()=>{ const row=dn.closest('[data-gallery-row]'); const nextRow=row?.nextElementSibling; if(nextRow && nextRow.matches('[data-gallery-row]')){ editor.insertBefore(nextRow, row); updateGalleryOrderButtons(editor); syncGallery(editor.closest('form')); } });
+ updateGalleryOrderButtons(editor);
+}
+function updateGalleryOrderButtons(editor){
+ if(!editor) return;
+ const rows=[...editor.querySelectorAll('[data-gallery-row]')];
+ rows.forEach((row, i)=>{
+  const up=row.querySelector('[data-gallery-up]');
+  const dn=row.querySelector('[data-gallery-down]');
+  if(up) up.disabled = i === 0;
+  if(dn) dn.disabled = i === rows.length - 1;
+ });
+}
+function bindPoiEvents(root){
+  root.querySelectorAll('[data-poi-remove]').forEach(btn => btn.onclick = () => {
+    const row = btn.closest('[data-poi-row]');
+    row?.remove();
+    syncPoi(root);
+  });
+  root.querySelectorAll('[data-poi-name], [data-poi-desc]').forEach(inp => {
+    inp.oninput = () => syncPoi(root);
+  });
+  root.querySelectorAll('[data-poi-img-file]').forEach(inp => {
+    if (inp.dataset.poiBound) return; inp.dataset.poiBound = '1';
+    const idx = inp.dataset.poiImgFile;
+    const uploadPoiImg = file => {
+      if (!file) return;
+      const finish = trackUpload(inp.closest('form'));
+      const x = new XMLHttpRequest(), fd = new FormData(); fd.append('file', file); x.open('POST', '/api/upload');
+      x.onload = () => {
+        let j = {}; try { j = JSON.parse(x.responseText) } catch {}
+        if (x.status === 200) {
+          const row = inp.closest('[data-poi-row]');
+          row.querySelector(`[data-poi-img="${idx}"]`).value = j.url;
+          const prev = row.querySelector(`[data-poi-img-prev="${idx}"]`);
+          if (prev) prev.innerHTML = `<img src="${esc(j.url)}" style="max-height:80px;border-radius:8px;margin-top:6px;object-fit:cover">`;
+          syncPoi(root); toast('Imagen del POI subida');
+        } else toast(j.error || 'Error al subir'); finish();
+      };
+      x.onerror = () => { toast('Error de red'); finish(); }; x.send(fd);
+    };
+    inp.onchange = () => uploadPoiImg(inp.files[0]);
+    wireDropZone(inp.closest('[data-dropzone]'), file => {
+      try { const dt = new DataTransfer(); dt.items.add(file); inp.files = dt.files; } catch {}
+      uploadPoiImg(file);
+    });
+  });
+  root.querySelectorAll('[data-poi-img-clr]').forEach(btn => {
+    if (btn.dataset.poiClrBound) return; btn.dataset.poiClrBound = '1';
+    btn.onclick = () => {
+      const row = btn.closest('[data-poi-row]');
+      if (row) {
+        row.querySelector('[data-poi-img]').value = '';
+        const prev = row.querySelector('[data-poi-img-prev]'); if (prev) prev.innerHTML = '';
+      }
+      syncPoi(root);
+    };
+  });
+  root.querySelectorAll('[data-poi-geo-btn]').forEach(btn => {
+    if (btn.dataset.poiGeoBound) return; btn.dataset.poiGeoBound = '1';
+    btn.onclick = async () => {
+      const idx = btn.dataset.poiGeoBtn;
+      const row = btn.closest('[data-poi-row]');
+      const searchInp = row.querySelector(`[data-poi-geo-search="${idx}"]`);
+      const resultsBox = row.querySelector(`[data-poi-geo-results="${idx}"]`);
+      const q = searchInp?.value?.trim() || row.querySelector(`[data-poi-name="${idx}"]`)?.value?.trim() || '';
+      if (!q) { toast('Ingresá un nombre para buscar'); return; }
+      btn.textContent = '…'; btn.disabled = true;
+      const results = await poiGeoSearch(q);
+      btn.textContent = 'Buscar'; btn.disabled = false;
+      if (!results.length) { toast('No se encontraron lugares'); return; }
+      resultsBox.style.display = 'block';
+      resultsBox.innerHTML = results.map((r, i) => `<div data-geo-pick="${i}" data-lat="${r.lat}" data-lon="${r.lon}" data-display="${esc(r.display_name)}" style="padding:6px 10px;cursor:pointer;border-bottom:1px solid #eef2ee;line-height:1.3">${esc(r.display_name)}</div>`).join('');
+      resultsBox.querySelectorAll('[data-geo-pick]').forEach(item => {
+        item.onmouseenter = () => item.style.background = '#f0f7f2';
+        item.onmouseleave = () => item.style.background = '';
+        item.onclick = () => {
+          const lat = item.dataset.lat, lon = item.dataset.lon, name = item.dataset.display;
+          row.querySelector(`[data-poi-coords="${idx}"]`).value = `${lat},${lon}`;
+          row.querySelector(`[data-poi-geoname="${idx}"]`).value = name;
+          if (searchInp) searchInp.value = name;
+          resultsBox.style.display = 'none';
+          const existing = row.querySelector('.poi-geo-status');
+          if (existing) existing.remove();
+          const p = document.createElement('p');
+          p.className = 'poi-geo-status';
+          p.style.cssText = 'font-size:.78rem;color:#2f8f5a;margin-top:3px';
+          p.textContent = `✅ ${name}`;
+          row.querySelector('[data-poi-geo-results]').after(p);
+          syncPoi(root); toast('Ubicación asignada al POI');
+        };
+      });
+    };
+  });
+}
+function syncPoi(root){
+  root.querySelectorAll('[data-poi-editor]').forEach(editor => {
+    const key = editor.dataset.poiEditor;
+    const rows = [...editor.querySelectorAll('[data-poi-row]')];
+    const items = rows.map(r => ({
+      name: r.querySelector('[data-poi-name]')?.value?.trim() || '',
+      desc: r.querySelector('[data-poi-desc]')?.value?.trim() || '',
+      image: r.querySelector('[data-poi-img]')?.value?.trim() || '',
+      geoCoords: r.querySelector('[data-poi-coords]')?.value?.trim() || '',
+      geoName: r.querySelector('[data-poi-geoname]')?.value?.trim() || ''
+    })).filter(it => it.name);
+    const hidden = root.querySelector(`[data-poi-json="${key}"]`);
+    if (hidden) hidden.value = JSON.stringify(items);
+  });
+}
+
+function geoAutocomplete(inp, coordsHid, statusEl, onSelect) {
+  let timer = null;
+  const drop = document.createElement('div');
+  drop.className = 'geo-dropdown';
+  drop.style.display = 'none';
+  // Position dropdown relative to the geo-input-wrap, below the flex row
+  const geoWrap = inp.closest('.geo-input-wrap') || inp.closest('[data-poi-row]') || inp.parentNode;
+  geoWrap.style.position = 'relative';
+  // Insert after inp.parentNode (the flex row) so it appears below, not inside flex
+  const flexRow = inp.parentNode;
+  if (flexRow !== geoWrap) {
+    flexRow.after(drop);
+  } else {
+    inp.after(drop);
+  }
+
+  inp.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = inp.value.trim();
+    if (q.length < 2) { drop.style.display = 'none'; drop.innerHTML = ''; return; }
+    timer = setTimeout(async () => {
+      const results = await poiGeoSearch(q);
+      if (!results.length) { drop.style.display = 'none'; return; }
+      drop.style.display = 'block';
+      drop.innerHTML = results.map((r, i) => {
+        const short = shortGeoName(r.display_name);
+        const main = short.split(',')[0].trim();
+        const sub  = short.split(',').slice(1).join(',').trim();
+        return `<div class="geo-dropdown-item" data-lat="${r.lat}" data-lon="${r.lon}" data-name="${esc(short)}" data-fullname="${esc(r.display_name)}"><strong>${esc(main)}</strong>${sub ? `<span style="color:var(--mu);font-size:.8em"> · ${esc(sub)}</span>` : ''}</div>`;
+      }).join('');
+      drop.querySelectorAll('.geo-dropdown-item').forEach(item => {
+        item.onmousedown = e => {
+          e.preventDefault();
+          const lat = item.dataset.lat, lon = item.dataset.lon, name = item.dataset.name;
+          inp.value = name;
+          if (coordsHid) coordsHid.value = lat + ',' + lon;
+          if (statusEl) { statusEl.textContent = '✅ ' + name; }
+          drop.style.display = 'none';
+          if (onSelect) onSelect(lat, lon, name);
+        };
+      });
+    }, 320);
+  });
+  inp.addEventListener('blur', () => { setTimeout(() => { drop.style.display = 'none'; }, 180); });
+  inp.addEventListener('focus', () => { if (drop.children.length) drop.style.display = 'block'; });
+}
+
+
+function shortGeoName(displayName) {
+  if (!displayName) return '';
+  // Take up to the first 2 comma-parts, strip country and postcode
+  const parts = displayName.split(',').map(s => s.trim()).filter(Boolean);
+  // Remove last parts if they are Argentina / numeric postcode
+  const clean = parts.filter(p => !/^(Argentina|\d{4,})$/i.test(p));
+  // Return first 2 meaningful parts
+  return clean.slice(0, 2).join(', ');
+}
+
+async function poiGeoSearch(query) {
+  if (!query.trim()) return [];
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query + ', Concepción Tucumán Argentina')}&format=json&limit=5&addressdetails=0`;
+    const r = await fetch(url, { headers: { 'Accept-Language': 'es' } });
+    if (!r.ok) return [];
+    return await r.json();
+  } catch { return []; }
+}
+function syncGallery(root){
+ const editors=root.querySelectorAll('[data-gallery-editor]');
+ editors.forEach(editor => {
+   const rows=[...editor.querySelectorAll('[data-gallery-row]')];
+   const key=editor.dataset.galleryEditor;
+   const payload=rows.map(row=>({
+     type: row.querySelector('select')?.value || 'image',
+     url: row.querySelector('[data-gallery-url]')?.value || '',
+     text: row.querySelector('[data-gallery-text]')?.value || ''
+   })).filter(item => item.url);
+   const hidden=root.querySelector(`[data-gallery-json="${key}"]`);
+   if (hidden) hidden.value = JSON.stringify(payload);
+ });
+}
+function form(fields,v,onSave){
+ const ov=$('#ov');ov.hidden=false;$('#mod').innerHTML=`<h2 style="margin-bottom:6px">${v.id?'Editar':'Agregar'}</h2><form id="f">${fields.map(f=>field(f,v)).join('')}<div class="err" id="fe"></div>
+ <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn g" id="cx">Cancelar</button><button class="btn">Guardar</button></div></form>`;
+ bind($('#mod'));$('#cx').onclick=()=>ov.hidden=true;
+ $('#f').onsubmit=async e=>{e.preventDefault();if(Number(e.target.dataset.pendingUploads)>0){$('#fe').textContent='Esperá a que terminen de subirse los archivos antes de guardar.';return}syncGallery(e.target);syncFormBuilder(e.target); const data = Object.fromEntries(new FormData(e.target));
+   e.target.querySelectorAll('input[type="checkbox"][name]').forEach(input=>{if(!input.checked)data[input.name]=false});
+   if (data.gallery) {
+     try { data.gallery = JSON.parse(data.gallery); } catch { data.gallery = []; }
+   }
+   if (data.formConfig && typeof data.formConfig === 'string') {
+     try { data.formConfig = JSON.parse(data.formConfig); } catch {}
+   }
+   if(cur==='formularios'&&!data.googleFormUrl){
+     const questions=data.formConfig?.questions||[];
+     if(!questions.length||questions.some(question=>!String(question.label||'').trim())){$('#fe').textContent='Agregá al menos una pregunta y completá el texto de cada una.';return}
+     if(questions.some(question=>['radio','checkbox','select'].includes(question.type)&&(question.options||[]).filter(option=>String(option).trim()).length<2)){$('#fe').textContent='Las preguntas con opciones necesitan al menos dos opciones completas.';return}
+   }
+   const fe=data.publishFrom||'', until=data.publishUntil||'';
+   if(fe&&until&&until<fe){$('#fe').textContent='La fecha de retiro debe ser igual o posterior a la fecha de publicación.';return}
+   if(cur==='formularios'){
+     const start=data.startDate||'', end=data.endDate||'';
+     if(start&&end&&end<start){$('#fe').textContent='La fecha de cierre debe ser igual o posterior a la fecha de apertura.';return}
+     if(data.maxParticipants&&(!/^\d+$/.test(data.maxParticipants)||Number(data.maxParticipants)<1)){$('#fe').textContent='El cupo debe ser un número entero mayor que cero.';return}
+   }
+   const b=e.target.querySelector('button:not([type])');b.disabled=true;try{await onSave(data);ov.hidden=true;await panel();toast('Guardado')}catch(x){$('#fe').textContent=x.message;b.disabled=false}}}
+function settingsView(){
+ $('#main').innerHTML=`<div class="page-head"><div><p class="page-kicker">Dirección de Turismo</p><h2>${navIco('settings').replace('nav-ico','page-ico')}Ajustes del sitio <em>— Sitio web</em></h2><p class="hint">Textos de portada, franja de video en bucle, “Quiénes somos” y datos de contacto.</p></div></div><form id="sf">${SET_GROUPS.map(g=>`<div class="card"><h3 style="margin-bottom:12px">${g.title}</h3>${SET.filter(f=>g.keys.includes(f[0])).map(f=>field(f,D.settings)).join('')}</div>`).join('')}<div class="err" id="fe"></div><button class="btn" style="margin-top:16px">Guardar ajustes</button></form>`;
+ bind($('#sf'));$('#sf').onsubmit=async e=>{e.preventDefault();const formData=new FormData(e.target);const payload={};for(const [key,val] of formData.entries()){payload[key]=val;}e.target.querySelectorAll('[data-poi-editor]').forEach(editor=>{const key=editor.dataset.poiEditor;const hidden=e.target.querySelector(`[data-poi-json="${key}"]`);if(hidden){payload[key]=hidden.value;}});e.target.querySelectorAll('[data-gallery-editor]').forEach(editor=>{const key=editor.dataset.galleryEditor;const hidden=e.target.querySelector(`[data-gallery-json="${key}"]`);if(hidden){payload[key]=hidden.value;}});for(const [key,val] of Object.entries(payload)){if(typeof val === 'string' && /^\s*\[/.test(val)){try{payload[key]=JSON.parse(val)}catch{}}}try{await api('/api/settings','PUT',payload);await panel();toast('Ajustes guardados')}catch(x){$('#fe').textContent=x.message}}}
+function parquesSettingsView(){
+ $('#main').innerHTML=`<div class="page-head"><div><p class="page-kicker">Dirección de Turismo</p><h2>${navIco('parquesBanners').replace('nav-ico','page-ico')}P.N. Aconquija <em>— Acerca e info institucional</em></h2><p class="hint">Editá los textos del encabezado, la sección “Acerca de”, las 3 tarjetas de pilares y las 6 tarjetas institucionales del Parque Nacional Aconquija.</p></div></div><form id="psf">${PARQUES_SET_GROUPS.map(g=>`<div class="card"><h3 style="margin-bottom:12px">${g.title}</h3>${PARQUES_SET.filter(f=>g.keys.includes(f[0])).map(f=>field(f,D.settings)).join('')}</div>`).join('')}<div class="err" id="pfe"></div><button class="btn" style="margin-top:16px">Guardar cambios</button></form>`;
+ bind($('#psf'));$('#psf').onsubmit=async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.target));try{await api('/api/settings','PUT',payload);await panel();toast('Información del Parque Nacional guardada')}catch(x){$('#pfe').textContent=x.message}}}
+function securityView(){
+ $('#main').innerHTML=`<div class="page-head"><div><p class="page-kicker">Dirección de Turismo</p><h2>${navIco('security').replace('nav-ico','page-ico')}Seguridad <em>— Acceso al panel</em></h2><p class="hint">Cambiá el usuario y la clave de acceso. Se recomienda hacerlo antes de publicar el sitio.</p></div></div><form class="card" id="pf">
+ <label>Clave actual</label><div class="pw-wrap"><input type="password" name="current" required><button type="button" class="pw-toggle" aria-label="Mostrar contraseña"></button></div><label>Usuario (dejá vacío para mantener)</label><input name="user"><label>Nueva clave (mínimo 8 caracteres)</label><div class="pw-wrap"><input type="password" name="next" required minlength="8"><button type="button" class="pw-toggle" aria-label="Mostrar contraseña"></button></div><div class="err" id="fe"></div><button class="btn" style="margin-top:14px">Cambiar</button></form>`;wirePasswordToggles($('#main'));$('#pf').onsubmit=async e=>{e.preventDefault();try{await api('/api/password','POST',Object.fromEntries(new FormData(e.target)));toast('Datos de acceso actualizados');e.target.reset();wirePasswordToggles($('#main'))}catch(x){$('#fe').textContent=x.message}}}
+function showVideoPreviewModal(url, title = 'Video') {
+  if (!url) { toast('No hay ningún video para previsualizar'); return; }
+  const yId = getYouTubeId(url);
+  const ov = $('#videoPreviewOv');
+  const box = $('#videoPreviewContent');
+  const meta = $('#videoPreviewSource');
+  const titleEl = $('#videoPreviewTitle');
+  if (titleEl) titleEl.innerHTML = `<span>🎬 Previsualización: ${esc(title)}</span>`;
+  if (yId) {
+    box.innerHTML = `<iframe src="https://www.youtube.com/embed/${yId}?autoplay=1&controls=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:380px;border:0;display:block"></iframe>`;
+    if (meta) meta.innerHTML = `<b>Tipo:</b> Video de YouTube (<a href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--m)">${esc(url)}</a>)`;
+  } else if (isVid(url) || url.startsWith('/uploads/') || url.startsWith('http')) {
+    box.innerHTML = `<video src="${esc(url)}" controls autoplay playsinline style="width:100%;max-height:420px;display:block;background:#000"></video>`;
+    if (meta) meta.innerHTML = `<b>Tipo:</b> Archivo local (<a href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--m)">${esc(url)}</a>)`;
+  } else {
+    toast('El formato o enlace no es un video compatible');
+    return;
+  }
+  ov.hidden = false;
+}
+function closeVideoPreviewModal() {
+  const ov = $('#videoPreviewOv');
+  const box = $('#videoPreviewContent');
+  if (box) box.innerHTML = '';
+  if (ov) ov.hidden = true;
+}
+let adminDownTarget = null;
+document.addEventListener('mousedown', e => { adminDownTarget = e.target; });
+['dragover', 'drop'].forEach(ev => {
+  window.addEventListener(ev, e => {
+    if (!e.target.closest?.('[data-dropzone]')) {
+      e.preventDefault();
+      if (ev === 'dragover' && e.dataTransfer) e.dataTransfer.dropEffect = 'none';
+    }
+  });
+});
+document.addEventListener('click', e => {
+  const downTarget = adminDownTarget;
+  adminDownTarget = null;
+  if (e.target && e.target.id === 'ov' && downTarget && downTarget.id === 'ov') {
+    e.target.hidden = true;
+    return;
+  }
+  if (e.target && (e.target.id === 'closeVideoPreview' || e.target.id === 'closeVideoPreviewBtn' || (e.target.id === 'videoPreviewOv' && downTarget && downTarget.id === 'videoPreviewOv'))) {
+    closeVideoPreviewModal();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const vOv = $('#videoPreviewOv');
+    if (vOv && !vOv.hidden) { closeVideoPreviewModal(); return; }
+    const ov = $('#ov');
+    if (ov && !ov.hidden) { ov.hidden = true; }
+  }
+});
+
+
+// ── Wizard step-3 helpers ─────────────────────────────────────────
+function geoInputHtml(fieldName, label, placeholder, currentVal, currentCoords) {
+  const hasCoords = !!(currentCoords || '').trim();
+  return `<div class="geo-input-wrap" data-geo-field="${fieldName}">
+    <label style="font-weight:600;font-size:.85rem;margin:12px 0 4px;display:block">${label}</label>
+    <div style="display:flex;gap:6px;align-items:center">
+      <input type="text" name="${fieldName}" class="geo-text-inp" placeholder="${placeholder}" value="${esc(currentVal||'')}" autocomplete="off" style="flex:1;min-width:0">
+      <button type="button" class="btn r sm geo-clr-btn" data-geo-clr="${fieldName}" title="Quitar ubicación" style="display:${hasCoords?'inline-flex':'none'};align-items:center;gap:4px;white-space:nowrap;flex-shrink:0">✕ Quitar</button>
+    </div>
+    <input type="hidden" name="${fieldName}Coords" class="geo-coords-inp" value="${esc(currentCoords||'')}">
+    <div class="geo-status geo-status-${fieldName}">${hasCoords ? '✅ ' + esc(currentVal||'') : ''}</div>
+  </div>`;
+}
+
+function renderRouteStep(v) {
+  let pois = [];
+  if (Array.isArray(v.poiPoints)) pois = v.poiPoints;
+  else if (typeof v.poiPoints === 'string' && v.poiPoints.trim()) {
+    try { pois = JSON.parse(v.poiPoints); } catch {}
+  }
+  if (!Array.isArray(pois)) pois = [];
+
+  const startHtml = `
+    <label style="font-weight:600;font-size:.85rem;margin:12px 0 4px;display:block">🚩 Punto de inicio (Lugar de partida / Encuentro)</label>
+    <input type="text" name="startPoint" placeholder="Ej.: Plaza Mitre (Punto de encuentro)" value="${esc(v.startPoint||'')}" autocomplete="off">
+  `;
+
+  const poisHtml = `<div data-poi-editor="poiPoints">
+    <label style="font-weight:600;font-size:.85rem;margin:14px 0 4px;display:block">📍 Puntos de interés en el recorrido (Atractivos o hitos intermedios)</label>
+    <div id="poi-rows-wz">${pois.length ? pois.map((it,i)=>poiRow(it,i)).join('') : poiRow({},0)}</div>
+    <button type="button" class="btn g sm" id="add-poi-wz" style="margin-top:8px">+ Agregar punto</button>
+    <input type="hidden" name="poiPoints" data-poi-json="poiPoints" value="${esc(JSON.stringify(pois))}">
+  </div>`;
+
+  const endHtml = `
+    <label style="font-weight:600;font-size:.85rem;margin:14px 0 4px;display:block">🏁 Punto de fin (Lugar de llegada / Cierre)</label>
+    <input type="text" name="endPoint" placeholder="Ej.: Paseo de los Poetas y Artesanos (Cierre)" value="${esc(v.endPoint||'')}" autocomplete="off">
+  `;
+
+  const extraFields = [
+    ['link','Enlace externo o de reserva (opcional)','text']
+  ].map(f => field(f, v)).join('');
+
+  return startHtml + poisHtml + endHtml + extraFields;
+}
+
+let _wzMap = null, _wzMarkers = {}, _wzPolyline = null, _wzMode = 'start';
+
+function initWizardMap(v) {
+  if (typeof L === 'undefined') return;
+  const el = document.getElementById('wz-mini-map');
+  if (!el) return;
+
+  if (_wzMap) { _wzMap.remove(); _wzMap = null; _wzMarkers = {}; _wzPolyline = null; }
+
+  _wzMap = L.map('wz-mini-map').setView([-27.3505, -65.5939], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap', maxZoom: 19
+  }).addTo(_wzMap);
+
+  // Place existing markers
+  setTimeout(() => { _wzMap.invalidateSize(); placeWzMarkers(); }, 100);
+
+  // Mode buttons — highlight the active one
+  _wzMode = 'start';
+  document.querySelectorAll('.wz-map-mode').forEach(btn => {
+    if (btn.dataset.mode === 'start') btn.classList.add('btn-active-mode');
+    btn.onclick = () => {
+      _wzMode = btn.dataset.mode;
+      document.querySelectorAll('.wz-map-mode').forEach(b => b.classList.remove('btn-active-mode'));
+      btn.classList.add('btn-active-mode');
+    };
+  });
+
+  _wzMap.on('click', async e => {
+    const { lat, lng } = e.latlng;
+    const coords = lat.toFixed(6) + ',' + lng.toFixed(6);
+    // Reverse geocode
+    let name = coords;
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`, { headers: {'Accept-Language':'es'} });
+      if (r.ok) { const j = await r.json(); name = j.display_name || coords; }
+    } catch {}
+
+    if (_wzMode === 'start') {
+      const inp = document.querySelector('[data-geo-field="startPoint"] .geo-text-inp');
+      const hid = document.querySelector('[name="startPointCoords"]');
+      const st  = document.querySelector('.geo-status-startPoint');
+      if (inp) inp.value = name;
+      if (hid) hid.value = coords;
+      if (st)  st.textContent = '✅ ' + name;
+    } else {
+      const inp = document.querySelector('[data-geo-field="endPoint"] .geo-text-inp');
+      const hid = document.querySelector('[name="endPointCoords"]');
+      const st  = document.querySelector('.geo-status-endPoint');
+      if (inp) inp.value = name;
+      if (hid) hid.value = coords;
+      if (st)  st.textContent = '✅ ' + name;
+    }
+    placeWzMarkers();
+    updateWzGmapsPreview();
+  });
+}
+
+function placeWzMarkers() {
+  if (!_wzMap) return;
+  Object.values(_wzMarkers).forEach(m => m.remove());
+  _wzMarkers = {};
+
+  const startCoords = document.querySelector('[name="startPointCoords"]')?.value;
+  const endCoords   = document.querySelector('[name="endPointCoords"]')?.value;
+
+  const addMarker = (coordStr, label, color) => {
+    if (!coordStr) return null;
+    const [lat, lon] = coordStr.split(',').map(Number);
+    if (isNaN(lat) || isNaN(lon)) return null;
+    const icon = L.divIcon({ html: `<div style="background:${color};color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 6px #0003">${label}</div>`, iconSize:[28,28], iconAnchor:[14,14], className:'' });
+    return L.marker([lat, lon], { icon }).addTo(_wzMap);
+  };
+
+  if (startCoords) _wzMarkers.start = addMarker(startCoords, '🚩', '#1f5a35');
+  if (endCoords)   _wzMarkers.end   = addMarker(endCoords,   '🏁', '#c0392b');
+
+  // POI markers from hidden input
+  try {
+    const pJson = document.querySelector('[data-poi-json="poiPoints"]')?.value;
+    if (pJson) {
+      const pois = JSON.parse(pJson);
+      pois.forEach((p, i) => {
+        if (p.geoCoords) _wzMarkers['poi'+i] = addMarker(p.geoCoords, String(i+1), '#ec6a2c');
+      });
+    }
+  } catch {}
+
+  // Draw polyline
+  if (_wzPolyline) { _wzPolyline.remove(); _wzPolyline = null; }
+  const pts = [];
+  if (_wzMarkers.start) pts.push(_wzMarkers.start.getLatLng());
+  Object.keys(_wzMarkers).filter(k=>k.startsWith('poi')).sort().forEach(k=>pts.push(_wzMarkers[k].getLatLng()));
+  if (_wzMarkers.end) pts.push(_wzMarkers.end.getLatLng());
+  if (pts.length >= 2) _wzPolyline = L.polyline(pts, { color:'#1f5a35', weight:3, dashArray:'6,6' }).addTo(_wzMap);
+}
+
+function updateWzGmapsPreview() {
+  const startCoords = document.querySelector('[name="startPointCoords"]')?.value;
+  const endCoords   = document.querySelector('[name="endPointCoords"]')?.value;
+  const wrap = document.getElementById('wz-gmaps-wrap');
+  const iframe = document.getElementById('wz-gmaps-iframe');
+  if (!wrap || !iframe) return;
+
+  const startPt = startCoords || document.querySelector('[data-geo-field="startPoint"] .geo-text-inp')?.value;
+  const endPt   = endCoords   || document.querySelector('[data-geo-field="endPoint"] .geo-text-inp')?.value;
+
+  if (!startPt && !endPt) { wrap.style.display = 'none'; return; }
+
+  let url;
+  if (startCoords && endCoords) {
+    url = `https://www.google.com/maps/dir/${startCoords}/${endCoords}`;
+  } else if (startPt && endPt) {
+    url = 'https://www.google.com/maps?saddr=' + encodeURIComponent(startPt) + '&daddr=' + encodeURIComponent(endPt) + '&output=embed';
+  } else {
+    url = 'https://www.google.com/maps?q=' + encodeURIComponent(startPt||endPt) + '&output=embed';
+  }
+  iframe.src = url;
+  wrap.style.display = 'block';
+}
+// ── end wizard step-3 helpers ─────────────────────────────────────
+
+const VISITA_STEPS = [
+  { key: 'step-basic',    title: '1. Información general',      desc: 'Título, lugar de encuentro y descripción del recorrido.' },
+  { key: 'step-schedule', title: '2. Fecha y horario',          desc: 'Cuándo se realiza la visita y horario estimado.' },
+  { key: 'step-route',    title: '3. Recorrido',                desc: 'Punto de inicio, puntos de interés y punto de llegada.' },
+  { key: 'step-media',    title: '4. Imagen y galería',         desc: 'Foto principal o galería opcional del recorrido.' },
+  { key: 'step-publish',  title: '5. Publicación',              desc: 'Desde cuándo y hasta cuándo aparece en la web.' }
+];
+
+function visitaWizard(editFields, initialData, onSave) {
+  const v = initialData || {};
+  const isEdit = !!(v && v.id);
+  const ov = $('#ov');
+  ov.hidden = false;
+
+  const STEP_KEYS = {
+    'step-basic':    ['title','place','extra','description'],
+    'step-schedule': ['tourDate','startTime','endTime'],
+    'step-route':    ['startPoint','poiPoints','endPoint','mapUrl','link'],
+    'step-media':    ['image','video','gallery'],
+    'step-publish':  ['publishFrom','publishUntil']
+  };
+
+  let currentStep = 0;
+
+  function renderWizard() {
+    const step = VISITA_STEPS[currentStep];
+    const stepKeys = STEP_KEYS[step.key];
+    const stepFields = editFields.filter(f => stepKeys.includes(f[0]));
+    const isLast = currentStep === VISITA_STEPS.length - 1;
+    const isFirst = currentStep === 0;
+
+    const stepsBar = VISITA_STEPS.map((s, i) => {
+      const isDone   = i < currentStep;
+      const isActive = i === currentStep;
+      return `<div class="wz-step ${isActive ? 'wz-step-active' : isDone ? 'wz-step-done' : ''} wz-step-clickable" data-wz-goto="${i}" title="${s.title}">
+        <div class="wz-step-num">${isDone ? '✓' : i + 1}</div>
+        <div class="wz-step-label">${s.title.replace(/^\d+\.\s*/,'')}</div>
+      </div>`;
+    }).join('');
+
+    $('#mod').innerHTML = `
+      <div class="wz-header">
+        <h2>${isEdit ? '✏️ Editar' : '✨ Nueva'} visita guiada</h2>
+        <p class="wz-subtitle">${step.desc}</p>
+      </div>
+      <div class="wz-steps-bar">${stepsBar}</div>
+      <form id="wz-form" autocomplete="off">
+        ${step.key === 'step-route' ? renderRouteStep(v) : stepFields.map(f => field(f, v)).join('')}
+        <div class="err" id="wz-err"></div>
+        <div class="wz-actions">
+          ${!isFirst ? '<button type="button" class="btn g" id="wz-back">← Anterior</button>' : '<div></div>'}
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn g" id="wz-cancel">Cancelar</button>
+            <button type="button" class="btn${isLast?'':' g'}" id="wz-next">${isLast ? '✅ Guardar visita' : 'Siguiente →'}</button>
+          </div>
+        </div>
+      </form>
+    `;
+
+    bind($('#mod'));
+
+    // Wire step pill clicks for already-visited or current steps
+    document.querySelectorAll('[data-wz-goto]').forEach(pill => {
+      const target = Number(pill.dataset.wzGoto);
+
+      pill.onclick = () => {
+        if (target === currentStep) return; // already here
+        collectStep();
+        currentStep = target;
+        renderWizard();
+      };
+    });
+
+    if (step.key === 'step-route') {
+      const poiRowsWz = document.getElementById('poi-rows-wz');
+      if (poiRowsWz) {
+        bindPoiEvents(poiRowsWz.closest('[data-poi-editor]') || document.getElementById('wz-form'));
+        document.getElementById('add-poi-wz').onclick = () => {
+          const rows = poiRowsWz.querySelectorAll('[data-poi-row]');
+          const idx = [...rows].reduce((mx,r)=>Math.max(mx,Number(r.dataset.poiRow)||0),-1)+1;
+          const div = document.createElement('div');
+          div.innerHTML = poiRow({}, idx);
+          poiRowsWz.appendChild(div.firstElementChild);
+          bindPoiEvents(document.getElementById('wz-form'));
+        };
+      }
+    }
+
+    $('#wz-cancel').onclick = () => { ov.hidden = true; };
+    if (!isFirst) {
+      $('#wz-back').onclick = () => { collectStep(); currentStep--; renderWizard(); };
+    }
+    $('#wz-next').onclick = async () => {
+      collectStep();
+      if (isLast) {
+        const btn = $('#wz-next'); btn.disabled = true;
+        const pend = Number($('#wz-form').dataset.pendingUploads) || 0;
+        if (pend > 0) { $('#wz-err').textContent = 'Esperá a que terminen de subirse los archivos.'; btn.disabled = false; return; }
+        try {
+          if (v.gallery && typeof v.gallery === 'string') { try { v.gallery = JSON.parse(v.gallery); } catch { v.gallery = []; } }
+          if (v.poiPoints && typeof v.poiPoints === 'string') { try { const p = JSON.parse(v.poiPoints); if (Array.isArray(p)) v.poiPoints = p; } catch {} }
+          const fe = v.publishFrom || '', until = v.publishUntil || '';
+          if (fe && until && until < fe) { $('#wz-err').textContent = 'La fecha de retiro debe ser igual o posterior a la de publicación.'; btn.disabled = false; return; }
+          await onSave(v);
+          ov.hidden = true;
+          await panel();
+          toast(isEdit ? 'Visita actualizada' : 'Visita creada con éxito');
+        } catch(x) { $('#wz-err').textContent = x.message; btn.disabled = false; }
+      } else {
+        currentStep++;
+        renderWizard();
+      }
+    };
+  }
+
+  function collectStep() {
+    const form = $('#wz-form');
+    if (!form) return;
+    syncGallery(form);
+    syncPoi(form);
+    const data = Object.fromEntries(new FormData(form));
+    // Capture geo coords fields explicitly (hidden inputs)
+    ['startPointCoords','endPointCoords'].forEach(k => {
+      const el = form.querySelector(`[name="${k}"]`);
+      if (el) data[k] = el.value;
+    });
+    form.querySelectorAll('input[type="checkbox"][name]').forEach(inp => { if (!inp.checked) data[inp.name] = false; });
+    ['gallery'].forEach(k => { if (data[k]) { try { data[k] = JSON.parse(data[k]); } catch {} } });
+    if (data.poiPoints) { try { const p = JSON.parse(data.poiPoints); if (Array.isArray(p)) data.poiPoints = p; } catch {} }
+    Object.assign(v, data);
+  }
+
+  renderWizard();
+}
+
+boot();
+  </script>
+</body>
+
+</html>
