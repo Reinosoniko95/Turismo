@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=27">
+  <link rel="stylesheet" href="/style.css?v=33">
   <script src="https://www.youtube.com/iframe_api"></script>
 </head>
 
@@ -99,10 +99,13 @@
       <div class="wrap">
         <div class="head rv">
           <h2 data-i18n="noticiasTitle">Novedades</h2>
-          <div class="arrows"><button data-t="noticiasRow" data-d="-1" aria-label="Anterior">‹</button><button
-              data-t="noticiasRow" data-d="1" aria-label="Siguiente">›</button></div>
+          <div class="head-controls">
+            <button type="button" class="btn-view-all" data-view-all="noticias" hidden>Ver todo</button>
+            <div class="arrows"><button data-t="noticiasRow" data-d="-1" aria-label="Anterior">‹</button><button
+                data-t="noticiasRow" data-d="1" aria-label="Siguiente">›</button></div>
+          </div>
         </div>
-        <div class="row" id="noticiasRow"></div>
+        <div class="row loop-row" id="noticiasRow"></div>
       </div>
     </section>
 
@@ -140,17 +143,35 @@
 
     <section id="alojamientos" class="sec tint">
       <div class="wrap">
-        <h2 class="rv" data-i18n="alojamientosTitle">Alojamientos</h2>
-        <p class="sub rv" data-i18n="alojamientosSub">Dónde quedarte durante tu visita.</p>
-        <div class="grid g-attr" id="alojGrid"></div>
+        <div class="head rv">
+          <div>
+            <h2 data-i18n="alojamientosTitle">Alojamientos</h2>
+            <p class="sub" data-i18n="alojamientosSub">Dónde quedarte durante tu visita.</p>
+          </div>
+          <div class="head-controls">
+            <button type="button" class="btn-view-all" data-view-all="alojamientos" hidden>Ver todo</button>
+            <div class="arrows"><button data-t="alojGrid" data-d="-1" aria-label="Anterior">‹</button><button
+                data-t="alojGrid" data-d="1" aria-label="Siguiente">›</button></div>
+          </div>
+        </div>
+        <div class="row loop-row" id="alojGrid"></div>
       </div>
     </section>
 
     <section id="gastronomia" class="sec">
       <div class="wrap">
-        <h2 class="rv" data-i18n="gastronomiaTitle">Gastronomía</h2>
-        <p class="sub rv" data-i18n="gastronomiaSub">Sabores locales para disfrutar durante la visita.</p>
-        <div class="grid g-attr" id="gastronomiaGrid"></div>
+        <div class="head rv">
+          <div>
+            <h2 data-i18n="gastronomiaTitle">Gastronomía</h2>
+            <p class="sub" data-i18n="gastronomiaSub">Sabores locales para disfrutar durante la visita.</p>
+          </div>
+          <div class="head-controls">
+            <button type="button" class="btn-view-all" data-view-all="gastronomia" hidden>Ver todo</button>
+            <div class="arrows"><button data-t="gastronomiaGrid" data-d="-1" aria-label="Anterior">‹</button><button
+                data-t="gastronomiaGrid" data-d="1" aria-label="Siguiente">›</button></div>
+          </div>
+        </div>
+        <div class="row loop-row" id="gastronomiaGrid"></div>
       </div>
     </section>
 
@@ -265,18 +286,20 @@
 
         <!-- Información y novedades unificadas de la Intendencia -->
         <div class="parques-block rv" id="parquesInfoBlock">
-          <div class="parques-block-header">
-            <span class="parques-block-badge">📢 Información y Novedades</span>
-            <h3>Información de la Intendencia</h3>
-            <p class="parques-block-sub">Comunicados oficiales, novedades del parque, estado de caminos, ríos, senderos
-              habilitados y avisos importantes para visitantes.</p>
+          <div class="parques-info-head">
+            <div class="parques-block-header">
+              <span class="parques-block-badge">📢 Información y Novedades</span>
+              <h3>Información de la Intendencia</h3>
+              <p class="parques-block-sub">Comunicados oficiales, novedades del parque, estado de caminos, ríos, senderos
+                habilitados y avisos importantes para visitantes.</p>
+            </div>
+            <div class="head-controls">
+              <button type="button" class="btn-view-all parques-view-all" data-view-all="parques" hidden>Ver todo</button>
+              <div class="arrows parques-arrows"><button data-t="parquesAvisosGrid" data-d="-1" aria-label="Anterior">‹</button><button
+                  data-t="parquesAvisosGrid" data-d="1" aria-label="Siguiente">›</button></div>
+            </div>
           </div>
-          <div id="parquesAvisosGrid" class="parques-avisos-grid"></div>
-          <div id="parquesVerMasAction" class="parques-ver-mas-action" style="display: none;">
-            <a href="/parque-nacional" target="_blank" rel="noopener" class="parques-btn-ver-todas">
-              Ver todas las publicaciones <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <div id="parquesAvisosGrid" class="row loop-row parques-loop-row"></div>
         </div>
 
         <!-- Nota registro -->
@@ -414,7 +437,8 @@
       </div>
     </div>
   </div>
-  <script src="/app.js?v=27"></script>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Volver al principio" title="Volver al principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <script src="/app.js?v=32"></script>
 </body>
 
 </html>

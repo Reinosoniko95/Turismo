@@ -605,8 +605,17 @@ function render() {
     ...(DATA.formularios || []).filter(isPublished).map(f => ({ ...f, tag: f.tag || 'Formulario', date: f.date || f.startDate || localDateKey(), isForm: true }))
   ];
   const nw = allPosts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  $('#noticiasRow').innerHTML = nw.length ? nw.map(i => card(i, 'noticias')).join('') : '<p class="empty">Pronto vamos a sumar contenido acá.</p>';
-  syncPublicationArrows();
+  const renderLoopSection = (rowId, items, col, viewAllKey) => {
+    const el = $('#' + rowId);
+    if (!el) return;
+    el.innerHTML = items.length ? items.map(i => card(i, col)).join('') : '<p class="empty">Pronto vamos a sumar contenido acá.</p>';
+    const btn = document.querySelector(`[data-view-all="${viewAllKey}"]`);
+    if (btn) {
+      btn.hidden = items.length <= 4;
+      btn.textContent = `${currentLang === 'en' ? 'View all' : 'Ver todo'} (${items.length})`;
+    }
+  };
+  renderLoopSection('noticiasRow', nw, 'noticias', 'noticias');
   renderInfoSection();
   fill('#visitasList', 'visitas', i => {
     const route = parseRouteData(i);
@@ -628,8 +637,12 @@ function render() {
       </div>
     </article>`;
   });
-  fill('#alojGrid', 'alojamientos', i => card(i, 'alojamientos'));
-  fill('#gastronomiaGrid', 'gastronomia', i => card(i, 'gastronomia'));
+  const alojItems = (DATA.alojamientos || []).filter(isPublished);
+  const gastroItems = (DATA.gastronomia || []).filter(isPublished);
+  renderLoopSection('alojGrid', alojItems, 'alojamientos', 'alojamientos');
+  renderLoopSection('gastronomiaGrid', gastroItems, 'gastronomia', 'gastronomia');
+  syncPublicationArrows();
+  initLoopCarousels();
   const path = '<svg viewBox="0 0 150 90"><path d="M5 80 C40 10 60 90 90 40 S130 10 145 20"/></svg>';
   fill('#corGrid', 'corredores', i => {
     const title = localizedValue(i, 'title');
@@ -1029,10 +1042,8 @@ function renderParquesSection() {
       ...noticias.map(item => ({ ...item, _defaultTag: 'Novedad' }))
     ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
-    const topThree = unified.slice(0, 3);
-
-    if (topThree.length) {
-      avisosGrid.innerHTML = topThree.map(item => {
+    if (unified.length) {
+      avisosGrid.innerHTML = unified.map(item => {
         const title = localizedValue(item, 'title');
         const desc = localizedValue(item, 'description');
         const tag = localizedValue(item, 'tag') || item._defaultTag || 'Información';
@@ -1064,21 +1075,18 @@ function renderParquesSection() {
         `;
       }).join('');
 
-      const actionsEl = $('#parquesVerMasAction');
-      if (actionsEl) {
-        if (unified.length > 3) {
-          actionsEl.style.display = 'flex';
-          const btn = actionsEl.querySelector('a');
-          if (btn) btn.innerHTML = `Ver todas las publicaciones (${unified.length}) <span aria-hidden="true">↗</span>`;
-        } else {
-          actionsEl.style.display = 'none';
-        }
+      const viewAllBtn = document.querySelector('[data-view-all="parques"]');
+      if (viewAllBtn) {
+        viewAllBtn.hidden = unified.length <= 3;
+        viewAllBtn.textContent = `${currentLang === 'en' ? 'View all' : 'Ver todo'} (${unified.length})`;
       }
     } else {
       avisosGrid.innerHTML = `<p class="parques-empty">No hay información o novedades recientes cargadas por la Intendencia del Parque Nacional.</p>`;
-      const actionsEl = $('#parquesVerMasAction');
-      if (actionsEl) actionsEl.style.display = 'none';
+      const viewAllBtn = document.querySelector('[data-view-all="parques"]');
+      if (viewAllBtn) viewAllBtn.hidden = true;
     }
+    syncPublicationArrows();
+    initLoopCarousels();
   }
 }
 
@@ -1165,10 +1173,82 @@ function setupLiveCam() {
     if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 }
-function syncPublicationArrows() {
-  ['noticiasRow'].forEach(id => {
+const LOOP_CAROUSEL_IDS = ['noticiasRow', 'alojGrid', 'gastronomiaGrid', 'parquesAvisosGrid'];
+let loopCarouselTimers = [];
+function stepLoopRow(row, dir) {
+  if (!row) return;
+  const firstCard = row.querySelector('.card, .parques-aviso-card');
+  const gap = parseFloat(getComputedStyle(row).gap) || 18;
+  const step = firstCard ? firstCard.getBoundingClientRect().width + gap : 320;
+  const maxScroll = Math.max(0, row.scrollWidth - row.clientWidth);
+  if (maxScroll <= 2) return;
+  if (dir > 0) {
+    if (row.scrollLeft >= maxScroll - 8) row.scrollTo({ left: 0, behavior: 'smooth' });
+    else row.scrollBy({ left: step, behavior: 'smooth' });
+  } else {
+    if (row.scrollLeft <= 8) row.scrollTo({ left: maxScroll, behavior: 'smooth' });
+    else row.scrollBy({ left: -step, behavior: 'smooth' });
+  }
+}
+function initLoopCarousels() {
+  loopCarouselTimers.forEach(clearInterval);
+  loopCarouselTimers = [];
+  LOOP_CAROUSEL_IDS.forEach(id => {
     const row = $('#' + id);
-    const arrows = row?.parentElement.querySelector('.head .arrows');
+    if (!row) return;
+    let paused = false;
+    row.onmouseenter = () => { paused = true; };
+    row.onmouseleave = () => { paused = false; };
+    row.ontouchstart = () => { paused = true; };
+    row.ontouchend = () => { setTimeout(() => { paused = false; }, 2500); };
+    const timer = setInterval(() => {
+      if (paused || document.visibilityState !== 'visible' || $('#modal')?.hidden === false) return;
+      if (row.scrollWidth > row.clientWidth + 4) stepLoopRow(row, 1);
+    }, 4500);
+    loopCarouselTimers.push(timer);
+  });
+}
+function openViewAllModal(key) {
+  let items = [], title = '', col = key;
+  if (key === 'noticias') {
+    const allPosts = [
+      ...(DATA.noticias || []).filter(isPublished),
+      ...(DATA.formularios || []).filter(isPublished).map(f => ({ ...f, tag: f.tag || 'Formulario', date: f.date || f.startDate || localDateKey(), isForm: true }))
+    ];
+    items = allPosts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    title = LANGS[currentLang]?.section?.noticiasTitle || 'Novedades';
+  } else if (key === 'alojamientos') {
+    items = (DATA.alojamientos || []).filter(isPublished);
+    title = LANGS[currentLang]?.section?.alojamientosTitle || 'Alojamientos';
+  } else if (key === 'gastronomia') {
+    items = (DATA.gastronomia || []).filter(isPublished);
+    title = LANGS[currentLang]?.section?.gastronomiaTitle || 'Gastronomía';
+  } else if (key === 'parques') {
+    items = [
+      ...(DATA.parquesAvisos || []).filter(isPublished).map(item => ({ ...item, tag: item.tag || 'Aviso' })),
+      ...(DATA.parquesNoticias || []).filter(isPublished).map(item => ({ ...item, tag: item.tag || 'Novedad' }))
+    ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    title = 'Información de la Intendencia · P.N. Aconquija';
+  }
+  const mBox = $('#modal .m-box');
+  if (mBox) { mBox.classList.add('m-box-wide'); mBox.scrollTop = 0; }
+  $('#mBody').innerHTML = `
+    <div class="view-all-head">
+      <h3>${esc(title)}</h3>
+      <span class="view-all-count">${items.length} ${currentLang === 'en' ? 'publications' : 'publicaciones'}</span>
+    </div>
+    <div class="view-all-grid">
+      ${items.length ? items.map(i => card(i, col)).join('') : '<p class="empty">Pronto vamos a sumar contenido acá.</p>'}
+    </div>
+  `;
+  initCardCarousels();
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function syncPublicationArrows() {
+  LOOP_CAROUSEL_IDS.forEach(id => {
+    const row = $('#' + id);
+    const arrows = row?.parentElement.querySelector('.arrows');
     if (row && arrows) arrows.hidden = row.scrollWidth <= row.clientWidth + 2;
   });
 }
@@ -1556,18 +1636,11 @@ let modalTimer = null;
 function open(id) {
   if (modalTimer) { clearInterval(modalTimer); modalTimer = null; }
   const it = ITEMS[id]; if (!it) return;
-  let items = galleryItems(it);
-  if (it.col === 'eventos') {
-    const primary = [
-      { type: 'video', url: safe(localizedValue(it, 'video')) },
-      { type: 'image', url: safe(localizedValue(it, 'image')) }
-    ].filter(item => item.url);
-    const seen = new Set(primary.map(item => item.url));
-    items = [...primary, ...items.filter(item => !seen.has(item.url))];
-  }
-  const yIdModal = getYouTubeId(it.youtube);
+  let items = cardMediaItems(it);
+  const ytRaw = it.youtube || (getYouTubeId(it.video) ? it.video : '');
+  const yIdModal = getYouTubeId(ytRaw);
   if (yIdModal) {
-    items = [{ type: 'youtube', url: it.youtube, yId: yIdModal }, ...items];
+    items = [{ type: 'youtube', url: ytRaw, yId: yIdModal }, ...items.filter(item => item.url !== ytRaw)];
   }
   const mediaHtml = items.length ? items.map((item, idx) => {
     if (item.type === 'youtube' || item.yId) {
@@ -1763,16 +1836,20 @@ function open(id) {
   };
   $('#mBody').querySelector('.m-prev')?.addEventListener('click', () => updateSlide(current - 1));
   $('#mBody').querySelector('.m-next')?.addEventListener('click', () => updateSlide(current + 1));
+  dots.forEach((dot, idx) => dot.addEventListener('click', () => updateSlide(idx)));
   if (slides.length > 1) {
     modalTimer = setInterval(() => updateSlide(current + 1), 5000);
   }
   $('#modal').dataset.itemId = String(id); $('#modal').hidden = false; document.body.style.overflow = 'hidden';
+  const mBox = $('#modal .m-box');
+  if (mBox) { mBox.classList.remove('m-box-wide'); mBox.scrollTop = 0; }
 }
 const close = () => {
   if (modalTimer) { clearInterval(modalTimer); modalTimer = null; }
   $$('iframe', $('#mBody')).forEach(f => { try { f.src = ''; } catch { } });
   // Pausar videos antes de destruir el DOM para evitar audio residual
   $$('video', $('#mBody')).forEach(v => { try { v.pause(); } catch { } });
+  $('#modal .m-box')?.classList.remove('m-box-wide');
   $('#modal').hidden = true; delete $('#modal').dataset.itemId; $('#mBody').innerHTML = ''; document.body.style.overflow = '';
 };
 let backdropDownTarget = null;
@@ -1800,10 +1877,17 @@ document.addEventListener('click', e => {
     e.preventDefault();
     e.stopPropagation();
     open(openRouteBtn.dataset.openRoute);
-    setTimeout(() => {
-      const box = $('#visitaRouteBox');
-      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 180);
+    return;
+  }
+  const viewAllBtn = e.target.closest('[data-view-all]');
+  if (viewAllBtn) {
+    e.preventDefault();
+    openViewAllModal(viewAllBtn.dataset.viewAll);
+    return;
+  }
+  const viewAllCard = e.target.closest('.view-all-grid [data-id]');
+  if (viewAllCard && !e.target.closest('a')) {
+    open(viewAllCard.dataset.id);
     return;
   }
   if (e.target.closest('#modal')) return;
@@ -1814,7 +1898,7 @@ document.addEventListener('click', e => {
     if (slot && slot !== 'center') return;
     open(c.dataset.id);
   }
-  const a = e.target.closest('.arrows button'); if (a) { const r = $('#' + a.dataset.t); r.scrollBy({ left: a.dataset.d * 360, behavior: 'smooth' }); }
+  const a = e.target.closest('.arrows button'); if (a) { const r = $('#' + a.dataset.t); stepLoopRow(r, +a.dataset.d); }
   if (e.target.closest('#menu a') || e.target.closest('#menuBackdrop')) setMobileMenu(false);
 });
 document.addEventListener('keydown', e => {
@@ -1849,8 +1933,11 @@ function onScroll() {
   $('#muniLogo').src = on ? '/img/muni-negro.png' : '/img/muni-blanco.png';
   if (y < innerHeight) { $$('.slide video,.slide img').forEach(v => v.style.transform = `translateY(${y * .18}px)`); $('.hero-in').style.transform = `translateY(${y * .25}px)`; $('.hero-in').style.opacity = 1 - y / (innerHeight * .9); }
   let cur = 'inicio'; secs.forEach(id => { const el = $('#' + id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = id; });
-  $$('#menu a').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur)); tick = false;
+  $$('#menu a').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur));
+  $('#backToTop')?.classList.toggle('show', y > 420);
+  tick = false;
 }
+$('#backToTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
 function applyLanguage(lang) {
   const t = LANGS[lang] || LANGS.es;
